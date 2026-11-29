@@ -824,7 +824,7 @@ svg.bc{display:block;height:auto;max-width:100%}
 <div class="app">
   <header class="appbar">
     <div class="appbar-in">
-      <div class="logo"><svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="var(--brand)"/><circle cx="17" cy="22" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="27" cy="22" r="8.5" fill="none" stroke="#9fe870" stroke-width="2.4"/><path d="M21.5 15.2a8.5 8.5 0 0 1 0 13.6" fill="none" stroke="#fff" stroke-width="2.4"/></svg><div><h1><span id="hdrName">نظام حوالات</span><span class="ver" id="hdrVer">v3.7.1</span></h1><small id="hdrAgent"></small></div><img id="hdrLogo" alt="" hidden></div>
+      <div class="logo"><svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="var(--brand)"/><circle cx="17" cy="22" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="27" cy="22" r="8.5" fill="none" stroke="#9fe870" stroke-width="2.4"/><path d="M21.5 15.2a8.5 8.5 0 0 1 0 13.6" fill="none" stroke="#fff" stroke-width="2.4"/></svg><div><h1><span id="hdrName">نظام حوالات</span><span class="ver" id="hdrVer">v3.7.2</span></h1><small id="hdrAgent"></small></div><img id="hdrLogo" alt="" hidden></div>
       <nav class="tabs" role="tablist" aria-label="أقسام النظام">
         <button role="tab" data-tab="home" aria-selected="true" id="tab-home"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg><span>الرئيسية</span></button>
         <button role="tab" data-tab="new" aria-selected="false" id="tab-new"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg><span>حوالة جديدة</span></button>
@@ -1272,9 +1272,9 @@ async function runBackup(manual){if(!bh||bkBusy)return false;bkBusy=true;try{
   if(!(await bkPerm(manual))){bkBusy=false;if(!manual)bkBar();return false;}
   const now=new Date();const d=snapshot();d.backupAt=now.getTime();d.backupBy=me?me.u:'';
   const f=await bh.getFileHandle(BK_PRE+ymd(now)+'.json',{create:true});const w=await f.createWritable();await w.write(JSON.stringify(d));await w.close();
-  // keep the newest 60 daily files
+  // keep the newest 3 daily files
   try{const names=[];for await(const [n,h] of bh.entries()){if(h.kind==='file'&&n.startsWith(BK_PRE)&&n.endsWith('.json'))names.push(n);}
-    names.sort().reverse().slice(60).forEach(n=>bh.removeEntry(n).catch(()=>{}));}catch(e){}
+    names.sort().reverse().slice(3).forEach(n=>bh.removeEntry(n).catch(()=>{}));}catch(e){}
   LSs('hz_bk_at',now.getTime());LSs('hz_bk_n',(d.transfers||[]).length);bkDone=true;const b=q('#bkBar');if(b)b.remove();
   window.__HZ.toast('تم تحديث النسخة الاحتياطية بتاريخ '+fmtBk(now));renderBk();bkBusy=false;return true;
 }catch(e){bkBusy=false;window.__HZ.toast('تعذّر تحديث النسخة الاحتياطية: '+(e.message||''));renderBk();return false;}}
@@ -1298,7 +1298,7 @@ async function backupOnOpen(){if(!DP||bkDone)return;
 function renderBk(){const c=q('#bkCard');if(!c)return;const at=LSg('hz_bk_at',0);
   if(!DP){q('#bkState').innerHTML='متصفحك لا يدعم الحفظ التلقائي في مجلد. استخدم <b>Edge</b> أو <b>Chrome</b> على الكمبيوتر، أو نزّل نسخة يدوياً.';q('#bkPick2').hidden=true;q('#bkNow').hidden=true;q('#bkOpen').hidden=true;q('#bkDl').hidden=false;return;}
   q('#bkDl').hidden=true;
-  q('#bkState').innerHTML=bh?`المجلد: <b>${esc(bh.name)}</b><br>آخر نسخة احتياطية: <b>${at?esc(fmtBk(at))+' · '+esc(ago(at)):'لم تُحفظ بعد'}</b>${at?' ('+LSg('hz_bk_n',0)+' حوالة)':''}<br><small>تُحدَّث تلقائياً عند كل فتح للنظام، بملف لكل يوم، ويُحتفظ بآخر 60 يوماً.</small>`:'لم يُختر مجلد بعد. اختر مجلداً لتُحفظ فيه نسخة تلقائياً في كل مرة تفتح النظام.';
+  q('#bkState').innerHTML=bh?`المجلد: <b>${esc(bh.name)}</b><br>آخر نسخة احتياطية: <b>${at?esc(fmtBk(at))+' · '+esc(ago(at)):'لم تُحفظ بعد'}</b>${at?' ('+LSg('hz_bk_n',0)+' حوالة)':''}<br><small>تُحدَّث تلقائياً عند كل فتح للنظام، بملف لكل يوم، ويُحتفظ بآخر 3 أيام.</small>`:'لم يُختر مجلد بعد. اختر مجلداً لتُحفظ فيه نسخة تلقائياً في كل مرة تفتح النظام.';
   q('#bkPick2').textContent=bh?'تغيير المجلد':'اختيار المجلد';q('#bkNow').hidden=!bh;q('#bkOpen').hidden=false;}
 function bkDownload(){const d=snapshot();d.backupAt=Date.now();const blob=new Blob([JSON.stringify(d)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=BK_PRE+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();LSs('hz_bk_at',Date.now());LSs('hz_bk_n',(d.transfers||[]).length);renderBk();window.__HZ.toast('تم تنزيل النسخة الاحتياطية بتاريخ '+fmtBk(Date.now()));}
 async function bkRestore(){try{let file;
@@ -4206,7 +4206,7 @@ function renderFonts(){const sel=draftSet.font||'modern';FONTS.forEach(loadFontC
 
 
 /* ---------- version & live updates ---------- */
-const APP_VERSION='3.7.1',APP_DATE='2026-11-27';
+const APP_VERSION='3.7.2',APP_DATE='2026-11-29';
 const APP_NOTES=['حذف نماذج السندات التي لا تحتاجها من الإعدادات، مع إمكانية استعادتها','رمز QR مخفي افتراضياً، ويمكن إظهاره من الإعدادات','رمز تحقق QR على كل سند مع رمز مطبوع، وشاشة «التحقق من سند» لكشف السند المعدّل أو المزوّر','بحث سريع وأوامر بـ Ctrl+K: رقم الحوالة، المرسل، المستلم، الجوال','«الرقابة الذاتية» في الرئيسية: حوالات لم تُسلَّم منذ 3 أيام، تكرار محتمل، أسماء متشابهة، حوالات بلا جوال','«أرسل سابقاً إلى»: عند كتابة اسم المرسل تظهر مستلموه السابقون لتعبئتهم بضغطة','لكل شركة شكل سند افتراضي خاص بها يتغيّر مع الشعار عند تغيير الشركة','تواقيع بخط يد متصل بدل الاسم المكتوب','أختام جديدة للوكيل مستوحاة من شعار كل شركة (حزمي، الكريمي، القطيبي، المريسي، النجم، يمن اكسبرس) بخلفية شفافة وأثر حبر','تواقيع جاهزة شفافة للموظفين في النسخة المباشرة','«إنشاء توقيع» لكل موظف: كتابة الاسم بخطوط يدوية عربية وإنجليزية، أو الرسم باليد، مع اختيار لون الحبر','نسخ احتياطي تلقائي: تختار المجلد مرة واحدة، ويُرسل النظام نسخة إليه في كل مرة تفتحه مع رسالة بتاريخ التحديث','استرجاع البيانات من ملف نسخة احتياطية مع معاينة قبل الاسترجاع','قفل سريع برمز اختياري بعد فترة عدم استخدام','«سجل العمليات»: من أنشأ وعدّل وغيّر الحالة وحذف، مع سبب الحذف واستعادة المحذوف','«الإقفال اليومي» لكل شركة وعملة مع تصدير PDF و Excel','مشاركة السند عبر واتساب برسالة جاهزة للمستلم','«النسخ السابقة»: نسخة يومية تلقائية وقبل كل حذف أو استيراد، واسترجاع بضغطة مع معاينة','عند أول دخول يسألك النظام أين تحفظ بياناتك، ثم يحفظ تلقائياً','ملف حفظ خفيف (بيانات-الحوالات.json) للنسخة المباشرة على الموقع','هوية «الحيوي»: أخضر غابي مع ليموني وزوايا دائرية','اختيار خط النظام من 8 خطوط عربية','3 أشكال سندات جديدة: التذكرة، العصري، تتبّع الحالة','نشر مباشر عبر GitHub و Vercel مع تنبيه عند صدور تحديث','رقم الإصدار يظهر في الشريط العلوي وفي «عن النظام»'];
 const HOSTED=/^https?:$/.test(location.protocol);
 try{const hv=document.getElementById('hdrVer');if(hv)hv.textContent='v'+APP_VERSION;}catch(e){}
