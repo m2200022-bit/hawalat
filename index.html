@@ -816,6 +816,8 @@ svg.bc{display:block;height:auto;max-width:100%}
 .tpl-del{position:absolute;top:8px;left:8px;width:30px;height:30px;border-radius:50%;border:1px solid #f0c9c9;background:#fff;color:#b42318;display:grid;place-items:center;cursor:pointer;opacity:.85;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .tpl-del:hover{opacity:1;background:#fdecec}.tpl-del svg{width:16px;height:16px}
 .tpl-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 12px;font-size:13px}.tpl-qr{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;font-weight:600}.tpl-qr input{width:auto!important;margin:0}
+
+html.f-majalla body{font-size:1.12em}html.f-majalla .hd,html.f-majalla h1,html.f-majalla h2,html.f-majalla h3{letter-spacing:0}
 </style>
 </head>
 <body>
@@ -824,7 +826,7 @@ svg.bc{display:block;height:auto;max-width:100%}
 <div class="app">
   <header class="appbar">
     <div class="appbar-in">
-      <div class="logo"><svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="var(--brand)"/><circle cx="17" cy="22" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="27" cy="22" r="8.5" fill="none" stroke="#9fe870" stroke-width="2.4"/><path d="M21.5 15.2a8.5 8.5 0 0 1 0 13.6" fill="none" stroke="#fff" stroke-width="2.4"/></svg><div><h1><span id="hdrName">نظام حوالات</span><span class="ver" id="hdrVer">v3.7.2</span></h1><small id="hdrAgent"></small></div><img id="hdrLogo" alt="" hidden></div>
+      <div class="logo"><svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="var(--brand)"/><circle cx="17" cy="22" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="27" cy="22" r="8.5" fill="none" stroke="#9fe870" stroke-width="2.4"/><path d="M21.5 15.2a8.5 8.5 0 0 1 0 13.6" fill="none" stroke="#fff" stroke-width="2.4"/></svg><div><h1><span id="hdrName">نظام حوالات</span><span class="ver" id="hdrVer">v3.7.3</span></h1><small id="hdrAgent"></small></div><img id="hdrLogo" alt="" hidden></div>
       <nav class="tabs" role="tablist" aria-label="أقسام النظام">
         <button role="tab" data-tab="home" aria-selected="true" id="tab-home"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg><span>الرئيسية</span></button>
         <button role="tab" data-tab="new" aria-selected="false" id="tab-new"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg><span>حوالة جديدة</span></button>
@@ -4189,7 +4191,8 @@ function tplOptions(){$('#tplSel').innerHTML=TV().map(x=>`<option value="${x.id}
 
 /* ---------- font pairings ---------- */
 const FONTS=[
- {id:'modern',n:'عصري',d:'Alexandria للعناوين و IBM Plex للنصوص',h:'Alexandria',b:'IBM Plex Sans Arabic',q:'Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700',tag:'الافتراضي'},
+ {id:'majalla',n:'مجلّة',d:'Sakkal Majalla — خط ويندوز الرسمي (وعلى الأجهزة التي لا تملكه: Noto Naskh)',h:'Sakkal Majalla',b:'Sakkal Majalla',fb:'Noto Naskh Arabic',q:'Noto+Naskh+Arabic:wght@400;500;600;700',tag:'الافتراضي'},
+ {id:'alex',n:'عصري',d:'Alexandria للعناوين و IBM Plex للنصوص',h:'Alexandria',b:'IBM Plex Sans Arabic',q:'Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700'},
  {id:'geo',n:'هندسي',d:'Readex Pro بخط موحّد واضح للأرقام',h:'Readex Pro',b:'Readex Pro',q:'Readex+Pro:wght@400;500;600;700'},
  {id:'elegant',n:'أنيق',d:'El Messiri للعناوين و Tajawal للنصوص',h:'El Messiri',b:'Tajawal',q:'El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700'},
  {id:'soft',n:'ناعم',d:'Almarai بخط هادئ ومريح للقراءة',h:'Almarai',b:'Almarai',q:'Almarai:wght@400;700;800'},
@@ -4197,17 +4200,17 @@ const FONTS=[
  {id:'kufi',n:'كوفي رسمي',d:'Noto Kufi للعناوين و Noto Sans للنصوص',h:'Noto Kufi Arabic',b:'Noto Sans Arabic',q:'Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700'},
  {id:'round',n:'مستدير',d:'Baloo Bhaijaan 2 للعناوين و Tajawal للنصوص',h:'Baloo Bhaijaan 2',b:'Tajawal',q:'Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700'},
  {id:'zain',n:'خفيف',d:'Zain بخط عصري رشيق',h:'Zain',b:'Zain',q:'Zain:wght@300;400;700;800'}];
-const fontOf=id=>FONTS.find(f=>f.id===id)||FONTS[0];
+const fontOf=id=>FONTS.find(f=>f.id===id)||FONTS[0]; // 'modern' (old default) → majalla
 function loadFontCss(f){if(document.getElementById('ff-'+f.id))return;const l=document.createElement('link');l.rel='stylesheet';l.id='ff-'+f.id;l.href='https://fonts.googleapis.com/css2?family='+f.q+'&display=swap';document.head.appendChild(l);}
 function applyFont(id){const f=fontOf(id);loadFontCss(f);const r=document.documentElement.style;
-  r.setProperty('--f-ui',`"${f.b}","IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif`);r.setProperty('--f-disp',`"${f.h}","${f.b}",Tahoma,sans-serif`);}
-function renderFonts(){const sel=draftSet.font||'modern';FONTS.forEach(loadFontCss);
-  $('#fontsBox').innerHTML=FONTS.map(f=>`<button type="button" class="fopt" data-font="${f.id}" aria-pressed="${f.id===sel}"><span class="fh" style="font-family:'${f.h}',sans-serif">نظام حوالات ١٢٣٤</span><span class="fb" style="font-family:'${f.b}',sans-serif">سند إرسال حوالة · 1,250 R.S</span><small>${f.n}${f.tag?' · '+f.tag:''} — ${f.d}</small></button>`).join('');}
+  const fb=f.fb?`,"${f.fb}"`:'';r.setProperty('--f-ui',`"${f.b}"${fb},"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif`);r.setProperty('--f-disp',`"${f.h}"${fb},"${f.b}",Tahoma,sans-serif`);document.documentElement.classList.toggle('f-majalla',f.id==='majalla');}
+function renderFonts(){const sel=fontOf(draftSet.font).id;FONTS.forEach(loadFontCss);
+  $('#fontsBox').innerHTML=FONTS.map(f=>`<button type="button" class="fopt" data-font="${f.id}" aria-pressed="${f.id===sel}"><span class="fh" style="font-family:'${f.h}'${f.fb?",'"+f.fb+"'":''},sans-serif">نظام حوالات ١٢٣٤</span><span class="fb" style="font-family:'${f.b}'${f.fb?",'"+f.fb+"'":''},sans-serif">سند إرسال حوالة · 1,250 R.S</span><small>${f.n}${f.tag?' · '+f.tag:''} — ${f.d}</small></button>`).join('');}
 
 
 /* ---------- version & live updates ---------- */
-const APP_VERSION='3.7.2',APP_DATE='2026-11-29';
-const APP_NOTES=['حذف نماذج السندات التي لا تحتاجها من الإعدادات، مع إمكانية استعادتها','رمز QR مخفي افتراضياً، ويمكن إظهاره من الإعدادات','رمز تحقق QR على كل سند مع رمز مطبوع، وشاشة «التحقق من سند» لكشف السند المعدّل أو المزوّر','بحث سريع وأوامر بـ Ctrl+K: رقم الحوالة، المرسل، المستلم، الجوال','«الرقابة الذاتية» في الرئيسية: حوالات لم تُسلَّم منذ 3 أيام، تكرار محتمل، أسماء متشابهة، حوالات بلا جوال','«أرسل سابقاً إلى»: عند كتابة اسم المرسل تظهر مستلموه السابقون لتعبئتهم بضغطة','لكل شركة شكل سند افتراضي خاص بها يتغيّر مع الشعار عند تغيير الشركة','تواقيع بخط يد متصل بدل الاسم المكتوب','أختام جديدة للوكيل مستوحاة من شعار كل شركة (حزمي، الكريمي، القطيبي، المريسي، النجم، يمن اكسبرس) بخلفية شفافة وأثر حبر','تواقيع جاهزة شفافة للموظفين في النسخة المباشرة','«إنشاء توقيع» لكل موظف: كتابة الاسم بخطوط يدوية عربية وإنجليزية، أو الرسم باليد، مع اختيار لون الحبر','نسخ احتياطي تلقائي: تختار المجلد مرة واحدة، ويُرسل النظام نسخة إليه في كل مرة تفتحه مع رسالة بتاريخ التحديث','استرجاع البيانات من ملف نسخة احتياطية مع معاينة قبل الاسترجاع','قفل سريع برمز اختياري بعد فترة عدم استخدام','«سجل العمليات»: من أنشأ وعدّل وغيّر الحالة وحذف، مع سبب الحذف واستعادة المحذوف','«الإقفال اليومي» لكل شركة وعملة مع تصدير PDF و Excel','مشاركة السند عبر واتساب برسالة جاهزة للمستلم','«النسخ السابقة»: نسخة يومية تلقائية وقبل كل حذف أو استيراد، واسترجاع بضغطة مع معاينة','عند أول دخول يسألك النظام أين تحفظ بياناتك، ثم يحفظ تلقائياً','ملف حفظ خفيف (بيانات-الحوالات.json) للنسخة المباشرة على الموقع','هوية «الحيوي»: أخضر غابي مع ليموني وزوايا دائرية','اختيار خط النظام من 8 خطوط عربية','3 أشكال سندات جديدة: التذكرة، العصري، تتبّع الحالة','نشر مباشر عبر GitHub و Vercel مع تنبيه عند صدور تحديث','رقم الإصدار يظهر في الشريط العلوي وفي «عن النظام»'];
+const APP_VERSION='3.7.3',APP_DATE='2026-11-29';
+const APP_NOTES=['خط النظام الافتراضي صار Sakkal Majalla (خط ويندوز)، ويمكن تغييره من الإعدادات ← خط النظام','حذف نماذج السندات التي لا تحتاجها من الإعدادات، مع إمكانية استعادتها','رمز QR مخفي افتراضياً، ويمكن إظهاره من الإعدادات','رمز تحقق QR على كل سند مع رمز مطبوع، وشاشة «التحقق من سند» لكشف السند المعدّل أو المزوّر','بحث سريع وأوامر بـ Ctrl+K: رقم الحوالة، المرسل، المستلم، الجوال','«الرقابة الذاتية» في الرئيسية: حوالات لم تُسلَّم منذ 3 أيام، تكرار محتمل، أسماء متشابهة، حوالات بلا جوال','«أرسل سابقاً إلى»: عند كتابة اسم المرسل تظهر مستلموه السابقون لتعبئتهم بضغطة','لكل شركة شكل سند افتراضي خاص بها يتغيّر مع الشعار عند تغيير الشركة','تواقيع بخط يد متصل بدل الاسم المكتوب','أختام جديدة للوكيل مستوحاة من شعار كل شركة (حزمي، الكريمي، القطيبي، المريسي، النجم، يمن اكسبرس) بخلفية شفافة وأثر حبر','تواقيع جاهزة شفافة للموظفين في النسخة المباشرة','«إنشاء توقيع» لكل موظف: كتابة الاسم بخطوط يدوية عربية وإنجليزية، أو الرسم باليد، مع اختيار لون الحبر','نسخ احتياطي تلقائي: تختار المجلد مرة واحدة، ويُرسل النظام نسخة إليه في كل مرة تفتحه مع رسالة بتاريخ التحديث','استرجاع البيانات من ملف نسخة احتياطية مع معاينة قبل الاسترجاع','قفل سريع برمز اختياري بعد فترة عدم استخدام','«سجل العمليات»: من أنشأ وعدّل وغيّر الحالة وحذف، مع سبب الحذف واستعادة المحذوف','«الإقفال اليومي» لكل شركة وعملة مع تصدير PDF و Excel','مشاركة السند عبر واتساب برسالة جاهزة للمستلم','«النسخ السابقة»: نسخة يومية تلقائية وقبل كل حذف أو استيراد، واسترجاع بضغطة مع معاينة','عند أول دخول يسألك النظام أين تحفظ بياناتك، ثم يحفظ تلقائياً','ملف حفظ خفيف (بيانات-الحوالات.json) للنسخة المباشرة على الموقع','هوية «الحيوي»: أخضر غابي مع ليموني وزوايا دائرية','اختيار خط النظام من 8 خطوط عربية','3 أشكال سندات جديدة: التذكرة، العصري، تتبّع الحالة','نشر مباشر عبر GitHub و Vercel مع تنبيه عند صدور تحديث','رقم الإصدار يظهر في الشريط العلوي وفي «عن النظام»'];
 const HOSTED=/^https?:$/.test(location.protocol);
 try{const hv=document.getElementById('hdrVer');if(hv)hv.textContent='v'+APP_VERSION;}catch(e){}
 function renderAbout(){if(!$('#aboutVer'))return;$('#aboutVer').textContent='v'+APP_VERSION;$('#aboutDate').textContent=APP_DATE;
@@ -4435,7 +4438,7 @@ $('#filePick').addEventListener('change',async()=>{const f=$('#filePick').files[
   try{const ref=await uploadImage(f);if(pickTarget.startsWith('emp:'))draftSet.employees[+pickTarget.slice(4)].sig=ref;else if(pickTarget.startsWith('co:'))draftSet.companies[coIdx][pickTarget.slice(3)]=ref;else draftSet[pickTarget]=ref;
     renderSetImgs();renderEmps();toast('تم رفع الصورة. اضغط «حفظ الإعدادات» لاعتمادها');}catch(e){toast('تعذّر رفع الصورة')}});
 $('#saveSet').onclick=async()=>{const map={agent:'#s-agent',addr:'#s-addr',ph1:'#s-ph1',ph2:'#s-ph2',foot:'#s-foot'};
-  for(const k in map)draftSet[k]=$(map[k]).value.trim();draftSet.cur=$('#s-cur').value;draftSet.feecur=$('#s-feecur').value;draftSet.tpl=draftSet.tpl||'chevron';draftSet.font=draftSet.font||'modern';draftSet.companies=draftSet.companies.map(c=>Object.assign(c,{name:(c.name||'').trim()||'شركة'}));
+  for(const k in map)draftSet[k]=$(map[k]).value.trim();draftSet.cur=$('#s-cur').value;draftSet.feecur=$('#s-feecur').value;draftSet.tpl=draftSet.tpl||'chevron';draftSet.font=draftSet.font||'majalla';draftSet.companies=draftSet.companies.map(c=>Object.assign(c,{name:(c.name||'').trim()||'شركة'}));
   draftSet.employees=draftSet.employees.filter(e=>e.name.trim()).map(e=>({name:e.name.trim(),sig:e.sig||null}));draftSet.nextNo=S.nextNo;
   try{await saveSettings(draftSet);LS.set('hz_tpl',null);logEvt('settings',null,'حفظ الإعدادات');toast('تم حفظ الإعدادات');renderAll();}catch(e){toast('تعذّر حفظ الإعدادات. التعديل متاح لمالك النظام والمحررين')}};
 
