@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Readex+Pro:wght@400;500;600;700&family=Alexandria:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" id="fontBase">
 <style>
+@font-face{font-family:"HZDigits";src:local("Segoe UI"),local("SegoeUI"),local("Arial"),local("Helvetica Neue"),local("Roboto"),local("DejaVu Sans");unicode-range:U+0030-0039,U+002B-002F,U+003A,U+0025}
+
 /* Layout: top app bar over a company chip strip; working canvas below. Theme «الحيوي»: forest green + lime, generous radii; receipts keep their own fixed paper colours */
 :root{
   --bg:#f4f6f0; --surface:#ffffff; --surface-2:#f2f5ec; --line:#e1e7d8;
@@ -606,7 +608,7 @@ fieldset.fs legend .ico{color:var(--gold)}
 .rtk-stub span{display:block;font-size:11px;opacity:.8}.rtk-stub b{font:700 15px var(--f-kufi)}
 .rtk-no b{font:800 26px var(--f-disp);letter-spacing:1px}
 .rtk-stub svg.bc{background:#fff;border-radius:8px;padding:6px}
-.rtk-stamp{margin-top:auto;display:flex;justify-content:center;background:rgba(255,255,255,.92);border-radius:12px;padding:6px}.rtk-stamp img{max-height:96px}
+.rtk-stamp{margin-top:auto;display:flex;justify-content:center;align-items:center;background:#fff;border-radius:14px;padding:12px;min-height:96px}.rtk-stamp img{max-height:78px;max-width:100%;object-fit:contain}.rtk-stp{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.rtk-stp img{max-height:92px;margin-bottom:-10px}.rtk-stp span{font-size:12px;color:#5c6b4f}
 
 /* ===== Fresh ===== */
 .rfr{width:1000px;background:#fff;color:#163300;font-family:var(--f-ui);direction:rtl;border-radius:28px;border:1px solid #e1e7d8;padding:22px 28px 16px;line-height:1.45}
@@ -863,10 +865,156 @@ html.f-majalla body{font-size:1.12em}html.f-majalla .hd,html.f-majalla h1,html.f
 #tf .row-actions .btn.navy{border:1.5px solid var(--em);color:var(--em);background:var(--surface)}
 #tf .row-actions .btn.navy:not(:disabled):hover{background:var(--em);color:#fff}
 #tf input[type=number]::-webkit-inner-spin-button{opacity:.6}
-.grid-new{grid-template-columns:minmax(0,470px) minmax(0,1fr)}
+.grid-new{grid-template-columns:minmax(0,500px) minmax(0,1fr)}
 @media (max-width:980px){.grid-new{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){#tf{border-radius:20px}#tf>h2.hd{padding:15px 16px;border-radius:20px 20px 0 0;font-size:1.12rem}#tf fieldset.fs{margin:10px 10px 0;padding:14px 14px 16px;border-radius:18px}
   #tf .fields{grid-template-columns:1fr}#tf{--fh:48px}#tf .btn.keep span{display:none}#tf .btn.keep{width:var(--fh);padding:0}#tf .row-actions{padding:14px 10px 16px}#tf .row-actions .btn{flex:1 1 auto}}
+
+/* ===== v3.9 receipt designs ===== */
+.xa,.xs,.xv,.xw,.xo,.xn{width:1000px;direction:rtl;font-family:var(--f-ui);color:#14211b;line-height:1.5;position:relative;background:#fff;box-sizing:border-box}
+.xa bdi,.xs bdi,.xv bdi,.xw bdi,.xo bdi,.xn bdi{white-space:nowrap}
+.xi{width:16px;height:16px;flex:none;vertical-align:-3px}
+/* shared signature row */
+.xa-sig,.xs-sig,.xv-sig,.xw-sig,.xo-sig,.xn-sig{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1}
+.xa-sig>div,.xs-sig>div,.xv-sig>div,.xw-sig>div,.xo-sig>div,.xn-sig>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.xa-sig .im,.xs-sig .im,.xv-sig .im,.xw-sig .im,.xo-sig .im,.xn-sig .im{height:74px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1.5px dashed rgba(0,0,0,.22);padding-bottom:4px}
+.xa-sig img,.xs-sig img,.xv-sig img,.xw-sig img,.xo-sig img,.xn-sig img{max-height:66px;max-width:150px;object-fit:contain}
+.xa-sig img.stp,.xs-sig img.stp,.xv-sig img.stp,.xw-sig img.stp,.xo-sig img.stp,.xn-sig img.stp{max-height:96px;margin-bottom:-14px}
+.xa-sig span,.xs-sig span,.xv-sig span,.xw-sig span,.xo-sig span,.xn-sig span{font-size:13px;font-weight:700;margin-top:4px}
+.xa-sig small,.xs-sig small,.xv-sig small,.xw-sig small,.xo-sig small,.xn-sig small{font-size:11.5px;color:#6b7a72}
+.k-ok{background:#e3f5e8!important;color:#1d6b3a!important}.k-w{background:#fff1dc!important;color:#8a5300!important}.k-i{background:#e4efff!important;color:#1f4f9a!important}.k-r{background:#efe7fb!important;color:#5b3596!important}
+
+/* 1 الشفق */
+.xa{border-radius:26px;overflow:hidden;border:1px solid #e4e9e6;padding-bottom:0}
+.xa-hero{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:30px 36px 84px;color:#fff;
+ background:radial-gradient(60% 120% at 10% 0%,rgba(255,255,255,.28),transparent 60%),radial-gradient(50% 90% at 95% 110%,rgba(0,0,0,.28),transparent 60%),radial-gradient(40% 80% at 60% -10%,rgba(255,255,255,.14),transparent 70%),var(--ac)}
+.xa-logo{background:#fff;border-radius:18px;padding:10px 16px;height:84px;display:flex;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.16)}.xa-logo img{max-height:64px;max-width:190px}
+.xa-tt span{font-size:12px;letter-spacing:3px;opacity:.8;font-weight:700}.xa-tt h2{margin:2px 0;font:800 34px var(--f-disp);line-height:1.2}.xa-tt small{opacity:.85;font-size:13.5px}
+.xa-no{text-align:left;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:10px 18px}.xa-no span{display:block;font-size:12px;opacity:.85}.xa-no b{font:800 28px var(--f-disp);letter-spacing:1px}.xa-no small{display:block;font-size:13px;opacity:.85}
+.xa-amt{margin:-58px 36px 0;background:#fff;border-radius:22px;box-shadow:0 14px 40px rgba(16,40,30,.14);display:grid;grid-template-columns:1fr 260px;overflow:hidden;position:relative}
+.xa-amt-main{padding:20px 26px}.xa-amt-main span{font-size:13px;color:#6b7a72;font-weight:700}.xa-amt-main b{display:block;font:800 52px var(--f-disp);color:var(--ac);line-height:1.15}.xa-amt-main em{font-style:normal;font-size:24px;opacity:.8}.xa-amt-main p{margin:4px 0 0;font-size:15px;font-weight:600;color:#33433b}
+.xa-amt-side{background:#f6f8f7;border-right:1px solid #e9eeeb;padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px}.xa-amt-side span{display:block;font-size:12px;color:#6b7a72}.xa-amt-side b{font-size:16px}
+.xa-st{display:inline-block;padding:3px 12px;border-radius:999px;font-size:14px!important;margin-top:2px}
+.xa-route{display:grid;grid-template-columns:1fr 64px 1fr;gap:0;align-items:center;margin:22px 36px 0}
+.xa-party{border:1px solid #e4e9e6;border-radius:18px;padding:14px 18px;background:linear-gradient(180deg,#fff,#fafcfb)}.xa-party span{display:flex;gap:6px;align-items:center;font-size:12.5px;color:#6b7a72;font-weight:700}.xa-party b{display:block;font-size:20px;margin-top:2px}.xa-party small{font-size:13px;color:#56655d}
+.xa-arrow{width:46px;height:46px;margin:auto;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.18)}.xa-arrow .xi{width:22px;height:22px;transform:scaleX(-1)}
+.xa-chips{display:flex;flex-wrap:wrap;gap:10px;margin:16px 36px 0}.xa-chips>div{display:flex;align-items:center;gap:8px;background:#f4f7f5;border-radius:12px;padding:8px 14px;font-size:13px}.xa-chips .xi{color:var(--ac)}.xa-chips span{color:#6b7a72}.xa-chips b{font-size:14px}
+.xa-bot{display:flex;gap:24px;align-items:flex-end;margin:20px 36px 0}.xa-bc{flex:none;padding-bottom:8px}
+.xa-foot{margin-top:18px;padding:12px 36px;background:#f6f8f7;border-top:1px solid #e9eeeb;font-size:12px;color:#5d6b64;text-align:center}.xa-foot p{margin:2px 0 0}
+
+/* 2 الوثيقة المؤمّنة */
+.xs{padding:14px;background:#fff}
+.xs-frame{position:relative;border:3px double var(--ac);outline:1px solid var(--ac);outline-offset:5px;padding:30px 34px 14px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.92)),var(--ac)}
+.xs-micro{position:absolute;left:8px;right:8px;font-size:5.5px;letter-spacing:.6px;white-space:nowrap;overflow:hidden;color:var(--ac);opacity:.75;font-weight:700;direction:ltr}.xs-micro.t{top:6px}.xs-micro.b{bottom:4px}
+.xs-guil{position:absolute;inset:0;background-size:840px 120px;background-repeat:repeat;opacity:.07;pointer-events:none}
+.xs-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.06;pointer-events:none}.xs-wm img{width:420px;max-height:340px;object-fit:contain;filter:grayscale(1)}
+.xs-head{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;border-bottom:2px solid var(--ac);padding-bottom:14px}
+.xs-logo{height:80px;display:flex;align-items:center}.xs-logo img{max-height:80px;max-width:200px}
+.xs-tt{text-align:center}.xs-tt h2{margin:0;font:800 30px var(--f-disp);color:var(--ac)}.xs-tt span{font-size:12px;letter-spacing:4px;color:#555;font-weight:700}
+.xs-serial{border:1.5px solid #b3261e;border-radius:6px;padding:4px 14px;text-align:center;color:#b3261e;background:#fff}.xs-serial span{display:block;font:700 11px 'Courier New',monospace}.xs-serial b{font:800 24px 'Courier New',monospace;letter-spacing:2px}
+.xs-amt{position:relative;display:flex;align-items:center;gap:22px;margin:18px 0 6px}
+.xs-amt-box{border:2px solid var(--ac);border-radius:10px;padding:8px 20px;text-align:center;background:#fff;min-width:300px}.xs-amt-box span{display:block;font-size:12px;color:#666;font-weight:700}.xs-amt-box b{font:800 36px 'Courier New',monospace;color:#111;letter-spacing:1px}.xs-amt-box em{display:block;font-style:normal;font-weight:700;color:var(--ac)}
+.xs-amt p{margin:0;font-size:17px;font-weight:700;flex:1;border-bottom:1px dotted #888;padding-bottom:6px}.xs-amt p span{color:var(--ac)}
+.xs-rows{position:relative;margin-top:8px}
+.xs-r{display:grid;grid-template-columns:130px 1fr 60px 190px;gap:10px;align-items:end;padding:9px 0;border-bottom:1px dotted #9aa}
+.xs-r span{font-size:13px;color:#555;font-weight:700}.xs-r b{font-size:17px}.xs-r .sm{font-size:13px}.xs-r b.sm{font-size:15px}
+.xs-bot{position:relative;display:flex;gap:20px;align-items:flex-end;margin-top:16px}
+.xs-seal{width:108px;flex:none;color:var(--ac);opacity:.9}.xs-seal svg{width:108px;height:108px}
+.xs-bc{flex:none;padding-bottom:6px}
+.xs-foot{position:relative;text-align:center;font-size:11.5px;color:#555;margin-top:12px}
+
+/* 3 الفاتورة الحديثة */
+.xv{padding:40px 44px 24px;border:1px solid #e6e8e7;border-top:6px solid var(--ac)}
+.xv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.xv-logo{height:70px;display:flex;align-items:center}.xv-logo img{max-height:70px;max-width:210px}.xv-head small{color:#6b7570;font-size:13px}
+.xv-tt{text-align:left}.xv-tt h2{margin:0 0 6px;font:800 36px var(--f-disp);color:#111}.xv-st{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.xv-meta{display:grid;grid-template-columns:repeat(4,1fr);margin-top:24px;border:1px solid #eceeed;border-radius:14px;overflow:hidden}
+.xv-meta>div{padding:12px 16px;border-left:1px solid #eceeed}.xv-meta>div:last-child{border-left:0}.xv-meta span{display:block;font-size:12px;color:#7a837f}.xv-meta b{font-size:17px}
+.xv-parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.xv-parties>div{background:#f7f9f8;border-radius:14px;padding:14px 18px}.xv-parties span{display:block;font-size:12px;color:var(--ac);font-weight:800;letter-spacing:.3px}.xv-parties b{display:block;font-size:20px;margin:2px 0}.xv-parties small{display:block;color:#5f6965;font-size:13px}
+.xv-tbl{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+.xv-tbl th{text-align:right;font-size:12px;color:#7a837f;font-weight:700;padding:8px 12px;border-bottom:2px solid #111}.xv-tbl th:last-child,.xv-tbl td:last-child{text-align:left;white-space:nowrap}
+.xv-tbl td{padding:12px;border-bottom:1px solid #eceeed}.xv-tbl td:first-child{font-weight:700;width:150px}
+.xv-total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;background:var(--ac);color:#fff;border-radius:14px;padding:14px 22px}.xv-total span{font-weight:700;font-size:15px}.xv-total b{font:800 32px var(--f-disp)}.xv-total em{font-style:normal;font-size:18px;opacity:.85}
+.xv-note{margin:12px 0 0;font-size:13.5px;color:#4b5551}
+.xv-bot{display:flex;gap:22px;align-items:flex-end;margin-top:22px}.xv-bc{flex:none;padding-bottom:6px}
+.xv-foot{margin-top:18px;border-top:1px solid #eceeed;padding-top:10px;font-size:12px;color:#6b7570;text-align:center}
+
+/* 4 الموجة */
+.xw{border-radius:24px;overflow:hidden;border:1px solid #e4e9e6}
+.xw-head{background:var(--ac);color:#fff;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:28px 36px 8px}
+.xw-logo{background:#fff;border-radius:50%;width:104px;height:104px;display:grid;place-items:center;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}.xw-logo img{max-width:80px;max-height:70px}.xw-logo .ph{font-size:12px}
+.xw-tt h2{margin:0;font:800 34px var(--f-disp)}.xw-tt span{opacity:.85;font-size:14px}
+.xw-no{text-align:center}.xw-no span{display:block;font-size:12px;opacity:.85}.xw-no b{font:800 26px var(--f-disp);letter-spacing:1px}
+.xw-wave{display:block;width:100%;height:90px;margin-top:-1px}.xw-wave.f{transform:scale(-1,-1);height:70px;margin:0}
+.xw-badge{width:220px;height:220px;border-radius:50%;margin:-150px auto 0;position:relative;background:#fff;border:8px solid var(--ac);box-shadow:0 14px 34px rgba(0,0,0,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.xw-badge span{font-size:13px;color:#6b7a72;font-weight:700}.xw-badge b{font:800 42px var(--f-disp);color:var(--ac);line-height:1.1}.xw-badge em{font-style:normal;font-weight:700;font-size:15px}
+.xw-words{text-align:center;font-weight:700;font-size:16px;margin:10px 40px 0;color:#33433b}
+.xw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 36px 0}
+.xw-grid>div{border:1px solid #e6ebe8;border-radius:16px;padding:12px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}
+.xw-grid .xi{grid-row:span 3;width:22px;height:22px;color:var(--ac);align-self:start;margin-top:2px}.xw-grid span{font-size:12px;color:#6b7a72;font-weight:700}.xw-grid b{font-size:16px}.xw-grid small{font-size:12.5px;color:#5c6a63}
+.xw-bot{display:flex;gap:22px;align-items:flex-end;margin:22px 36px 0}.xw-bc{flex:none;padding-bottom:8px}
+.xw-foot{margin-top:12px;background:#fff}.xw-foot>div{background:var(--ac);color:#fff;text-align:center;font-size:12.5px;padding:0 20px 12px;margin-top:-1px}
+
+/* 5 المزخرف */
+.xo{padding:18px;background:#fff}
+.xo-border{position:absolute;inset:0;background-size:36px 36px;opacity:.55}
+.xo-in{position:relative;background:#fff;border:2px solid var(--ac);outline:1px solid var(--ac);outline-offset:-8px;padding:34px 46px 18px}
+.xo-c{position:absolute;width:56px;height:56px;color:var(--ac);background:#fff}.xo-c svg{width:56px;height:56px}.xo-c.tl{top:-16px;left:-16px}.xo-c.tr{top:-16px;right:-16px}.xo-c.bl{bottom:-16px;left:-16px}.xo-c.br{bottom:-16px;right:-16px}
+.xo-head{display:grid;grid-template-columns:200px 1fr 200px;align-items:center;gap:16px}
+.xo-logo{height:80px;display:flex;align-items:center}.xo-logo img{max-height:80px;max-width:190px}
+.xo-tt{text-align:center}.xo-tt small{color:#6b6b6b;font-size:13px}.xo-tt h2{margin:0;font:800 36px var(--f-disp);color:var(--ac)}.xo-orn{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--ac)}.xo-orn i{height:1.5px;width:90px;background:var(--ac)}
+.xo-no{text-align:left;font-size:13px;color:#555}.xo-no span{display:block}.xo-no b{display:block;font:800 24px var(--f-disp);color:#111;letter-spacing:1px}
+.xo-cart{margin:22px auto 8px;max-width:760px;text-align:center;border:2px solid var(--ac);border-radius:60px;padding:12px 40px;position:relative;background:linear-gradient(rgba(255,255,255,.94),rgba(255,255,255,.94)),var(--ac)}
+.xo-cart span{font-size:13px;color:#666;font-weight:700}.xo-cart b{display:block;font:800 40px var(--f-disp);color:var(--ac);line-height:1.2}.xo-cart em{font-style:normal;font-weight:700;font-size:15.5px}
+.xo-rows{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;margin-top:10px}
+.xo-rows>div{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(0,0,0,.25)}.xo-rows span{font-size:13px;color:var(--ac);font-weight:800;white-space:nowrap}.xo-rows b{font-size:16.5px;flex:1}
+.xo-bot{display:flex;gap:22px;align-items:flex-end;margin-top:18px}.xo-bc{flex:none;padding-bottom:8px}
+.xo-foot{text-align:center;font-size:12px;color:#666;margin-top:14px}
+
+/* 6 الكحلي الليلي */
+.xn{background:#0c1422;color:#e9eef6;border-radius:26px;overflow:hidden;padding:34px 38px 0}
+.xn-glow{position:absolute;border-radius:50%;pointer-events:none}.xn-glow.a{width:520px;height:520px;top:-260px;left:-160px;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 65%)}.xn-glow.b{width:600px;height:600px;bottom:-320px;right:-220px;background:radial-gradient(circle,var(--ac),transparent 65%);opacity:.55}
+.xn-head{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.xn-logo{background:#fff;border-radius:16px;padding:8px 14px;height:76px;display:flex;align-items:center}.xn-logo img{max-height:60px;max-width:180px}
+.xn-tt span{font-size:12px;letter-spacing:4px;color:#d9b56a;font-weight:700}.xn-tt h2{margin:0;font:800 32px var(--f-disp);color:#fff}
+.xn-no{text-align:left;border:1px solid rgba(217,181,106,.5);border-radius:14px;padding:8px 16px}.xn-no span{display:block;font-size:12px;color:#aab6c8}.xn-no b{font:800 26px var(--f-disp);color:#d9b56a;letter-spacing:1px}
+.xn-amt{position:relative;margin-top:26px;text-align:center;padding:22px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.xn-amt span{font-size:13px;color:#aab6c8;font-weight:700}.xn-amt b{display:block;font:800 60px var(--f-disp);color:#e7c77f;line-height:1.15}.xn-amt em{font-style:normal;font-size:26px;margin-inline-start:8px;color:#fff;opacity:.8}.xn-amt p{margin:4px 0 0;font-size:16px;color:#dfe6f0}
+.xn-cards{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.xn-c{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 16px}.xn-c span{display:block;font-size:12px;color:#aab6c8}.xn-c b{font-size:17px;color:#fff}.xn-c small{display:block;font-size:12.5px;color:#c7d1df}
+.xn-bot{position:relative;display:flex;gap:20px;align-items:flex-end;margin-top:20px}
+.xn-bc{flex:none;background:#fff;border-radius:12px;padding:8px}
+.xn-sig .im{background:#fff;border-radius:12px;border:0!important;height:84px}.xn-sig span{color:#e9eef6}.xn-sig small{color:#aab6c8}
+.xn-foot{position:relative;margin:18px -38px 0;padding:12px;text-align:center;font-size:12px;color:#aab6c8;border-top:1px solid rgba(255,255,255,.1)}
+
+/* ===== v3.9 form: compact boxes, label on the border (like استمارة متابعة طالب) ===== */
+#tf{--fh:42px}
+#tf fieldset.fs{border:1.5px solid #9cc9b2;border-radius:18px;margin:16px 14px 0;padding:16px 16px 16px;box-shadow:none}
+#tf fieldset.fs legend{float:none;width:auto;margin:0 auto;padding:0 12px;display:flex;align-items:center;gap:8px;font:800 1.05rem var(--f-disp);color:var(--em-ink)}
+#tf fieldset.fs legend .ico{width:26px;height:26px;padding:5px;border-radius:8px}
+#tf fieldset.fs legend+.fields{clear:none;margin-top:6px}
+#tf .fields{gap:20px 12px}
+#tf label.f,#tf div.f.lbl{position:relative;gap:4px;margin-top:2px}
+#tf .lt{position:absolute;top:-9px;right:12px;z-index:2;background:var(--surface);padding:0 6px;font:700 .8rem/18px var(--f-ui);color:var(--em-ink);pointer-events:none;white-space:nowrap;border-radius:4px}
+#tf .hint{order:9;margin:0;font-size:.72rem}
+#tf input,#tf select{height:var(--fh);border-radius:12px;border:1.5px solid #b9d9c8;font-size:.98rem;padding:0 12px}
+#tf select{padding-left:36px;background-position:left 12px center;background-size:14px}
+#tf .icon-btn{width:var(--fh);height:var(--fh);border-radius:12px;border-width:1.5px;border-color:#b9d9c8}
+#tf .btn.keep{height:var(--fh);border-radius:12px;padding:0 12px;font-size:.86rem}
+#tf .combo input{padding-left:38px}
+#tf .row-actions .btn{height:44px;border-radius:12px}
+/* English digits everywhere in the form */
+#tf input[type=number],#tf input[type=date],#tf input[type=tel],#tf #f-no,#tf #f-card{font-family:"HZDigits","Segoe UI",Tahoma,Arial,sans-serif;font-variant-numeric:lining-nums tabular-nums}
+#tf input[type=number],#tf input[type=tel],#tf #f-card{direction:ltr;text-align:right}
+/* field widths follow their content */
+#tf .fields{grid-template-columns:repeat(6,minmax(0,1fr))}
+#tf .fields>.f{grid-column:span 3}#tf .fields>.f.full{grid-column:1/-1}
+#tf .fields>.f.w2{grid-column:span 2}#tf .fields>.f.w4{grid-column:span 4}
+@media (max-width:560px){#tf .fields{grid-template-columns:1fr 1fr}#tf .fields>.f,#tf .fields>.f.w2,#tf .fields>.f.w4{grid-column:1/-1}#tf .fields>.f.half{grid-column:span 1}}
+
+#tf #f-no{-moz-appearance:textfield}#tf #f-no::-webkit-inner-spin-button,#tf #f-no::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.xv-meta{grid-template-columns:1fr 1fr 1.6fr 1fr}.xv-meta .pts{white-space:nowrap;font-size:15px}
 </style>
 </head>
 <body>
@@ -875,7 +1023,7 @@ html.f-majalla body{font-size:1.12em}html.f-majalla .hd,html.f-majalla h1,html.f
 <div class="app">
   <header class="appbar">
     <div class="appbar-in">
-      <div class="logo"><svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="var(--brand)"/><circle cx="17" cy="22" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="27" cy="22" r="8.5" fill="none" stroke="#9fe870" stroke-width="2.4"/><path d="M21.5 15.2a8.5 8.5 0 0 1 0 13.6" fill="none" stroke="#fff" stroke-width="2.4"/></svg><div><h1><span id="hdrName">نظام حوالات</span><span class="ver" id="hdrVer">v3.8.0</span></h1><small id="hdrAgent"></small></div><img id="hdrLogo" alt="" hidden></div>
+      <div class="logo"><svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="var(--brand)"/><circle cx="17" cy="22" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="27" cy="22" r="8.5" fill="none" stroke="#9fe870" stroke-width="2.4"/><path d="M21.5 15.2a8.5 8.5 0 0 1 0 13.6" fill="none" stroke="#fff" stroke-width="2.4"/></svg><div><h1><span id="hdrName">نظام حوالات</span><span class="ver" id="hdrVer">v3.9.0</span></h1><small id="hdrAgent"></small></div><img id="hdrLogo" alt="" hidden></div>
       <nav class="tabs" role="tablist" aria-label="أقسام النظام">
         <button role="tab" data-tab="home" aria-selected="true" id="tab-home"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg><span>الرئيسية</span></button>
         <button role="tab" data-tab="new" aria-selected="false" id="tab-new"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg><span>حوالة جديدة</span></button>
@@ -3796,12 +3944,12 @@ const DEF0={company:'حزمي تحويل',web:'WWW.ALHAZMIEX.COM',email:'INFO@AL
 const mkCo=(id,name,color,extra)=>Object.assign({id,name,color,logo:null,stamp:null,web:'',email:'',free:'',dest:'المركز الرئيسي/ استلمها من أقرب صراف لديك',foot:'',nextNo:1},extra||{});
 const DEF=Object.assign({},DEF0,{stamp:EMBED?{emb:'agentStamp'}:null,
   employees:[{name:'شاهين عبدالجليل الحداد',sig:EMBED?{emb:'sig'}:null},{name:'محمد عبدالجليل الحداد',sig:EMBED?{emb:'sig2'}:null},{name:'أحمد علي السبئي',sig:EMBED?{emb:'sig3'}:null},{name:'عبدالله صالح العديني',sig:EMBED?{emb:'sig4'}:null}],
-  companies:[mkCo('hazmi','حزمي تحويل','#c8102e',{tpl:'classic',logo:DEF0.logo,stamp:EMBED?{emb:'stamp'}:null,web:DEF0.web,email:DEF0.email,free:DEF0.free,dest:DEF0.dest,foot:DEF0.foot,nextNo:6097969}),
-    mkCo('kuraimi','الكريمي','#5a3f8c',{tpl:'premium',web:'WWW.KURAIMIBANK.COM',free:'8008800',logo:EMBED?{emb:'lgKuraimi'}:null,stamp:EMBED?{emb:'stKuraimi'}:null}),
+  companies:[mkCo('hazmi','حزمي تحويل','#c8102e',{tpl:'aurora',logo:DEF0.logo,stamp:EMBED?{emb:'stamp'}:null,web:DEF0.web,email:DEF0.email,free:DEF0.free,dest:DEF0.dest,foot:DEF0.foot,nextNo:6097969}),
+    mkCo('kuraimi','الكريمي','#5a3f8c',{tpl:'secure',web:'WWW.KURAIMIBANK.COM',free:'8008800',logo:EMBED?{emb:'lgKuraimi'}:null,stamp:EMBED?{emb:'stKuraimi'}:null}),
     mkCo('qutaibi','القطيبي','#4b7a10',{tpl:'bank',web:'QTBBANK.COM',free:'8009999',logo:EMBED?{emb:'lgQutaibi'}:null,stamp:EMBED?{emb:'stQutaibi'}:null}),
     mkCo('muraisi','المريسي','#22308f',{tpl:'formal',web:'ALMORISI.COM',email:'IT@ALMORISI.COM',free:'8000500',logo:EMBED?{emb:'lgMuraisi'}:null,stamp:EMBED?{emb:'stMuraisi'}:null}),
-    mkCo('najm','النجم','#b23a0c',{tpl:'chevron',web:'ANNAJMPLUS.COM',free:'8000004',logo:EMBED?{emb:'lgNajm'}:null,stamp:EMBED?{emb:'stNajm'}:null}),
-    mkCo('yemenexp','يمن اكسبرس','#3b2f8f',{en:'Yemen Express',hq:'المركز الرئيسي صنعاء شارع عمران',hqEn:"Head office: Sana'a - Amran St.",free:'8000050',dest:'المركز الرئيسي/ت:8000050',tpl:'boxed',logo:EMBED?{emb:'lgYemenExp'}:null,stamp:EMBED?{emb:'stYemenExp'}:null})]});
+    mkCo('najm','النجم','#b23a0c',{tpl:'wave',web:'ANNAJMPLUS.COM',free:'8000004',logo:EMBED?{emb:'lgNajm'}:null,stamp:EMBED?{emb:'stNajm'}:null}),
+    mkCo('yemenexp','يمن اكسبرس','#3b2f8f',{en:'Yemen Express',hq:'المركز الرئيسي صنعاء شارع عمران',hqEn:"Head office: Sana'a - Amran St.",free:'8000050',dest:'المركز الرئيسي/ت:8000050',tpl:'invoice',logo:EMBED?{emb:'lgYemenExp'}:null,stamp:EMBED?{emb:'stYemenExp'}:null})]});
 
 let SYNC_LABEL='متزامن لجميع المستخدمين';let S=normalize({}); let T=[]; let C=[]; let db=null, assets=null, sync=false;
 let editing=null; let lastSaved=null; let wordsTouched=false; let draftSet=null;
@@ -4102,7 +4250,7 @@ function rTicket(t,s){const p=P(t,s);const st=stOf(t);const ac=s.coColor||'#1633
    <div><span>الرسوم</span><b>${esc(p.feeTxt)}</b></div><div><span>التاريخ</span><b>${esc(p.date)}</b></div><div><span>الموظف</span><b>${esc(t.employee)}</b></div>
    <div class="w"><span>المبلغ كتابة</span><b>${esc(t.words)}</b></div><div class="w"><span>جهة التحويل</span><b>${esc(t.destination)}</b></div>
   </div>
-  <div class="rtk-sig"><div>${p.sig?`<img src="${esc(p.sig)}" alt="">`:''}<span>توقيع الموظف</span></div><div><span>توقيع المرسل</span></div><div class="rtk-foot">${esc(p.agent)} · ${esc(s.ph1)}${s.free?' · الرقم المجاني '+esc(s.free):''}<br>${esc(s.foot)}</div></div>
+  <div class="rtk-sig"><div>${p.sig?`<img src="${esc(p.sig)}" alt="">`:''}<span>توقيع الموظف</span></div><div><span>توقيع المرسل</span></div><div class="rtk-stp">${p.stamp?`<img src="${esc(p.stamp)}" alt="">`:''}<span>الختم</span></div></div>
  </div>
  <div class="rtk-stub">
   <div class="rtk-no"><span>رقم الحوالة</span><b>${esc(t.no)}</b></div>
@@ -4110,7 +4258,7 @@ function rTicket(t,s){const p=P(t,s);const st=stOf(t);const ac=s.coColor||'#1633
   <div><span>المبلغ</span><b><bdi dir="ltr">${esc(p.amt)} <span class="cc">${esc(p.cur.c)}</span></bdi></b></div>
   <div><span>المستلم</span><b>${esc(t.recipient)}</b></div>
   <div><span>وقت الإصدار</span><b class="pts">${esc(p.ts)}</b></div>
-  <div class="rtk-stamp">${p.stamp?`<img src="${esc(p.stamp)}" alt="">`:''}</div>
+  <div class="rtk-stamp">${p.logo?`<img src="${esc(p.logo)}" alt="">`:`<b style="color:var(--ac)">${esc(s.company)}</b>`}</div>
  </div></div>`;}
 
 /* Fresh (rounded fintech card) */
@@ -4142,11 +4290,12 @@ function rTracker(t,s){const p=P(t,s);const order=['unpaid','received','ready','
  <div class="rtr-sig"><div>${p.sig?`<img src="${esc(p.sig)}" alt="">`:''}<span>توقيع الموظف</span></div><div>${p.stamp?`<img class="stp" src="${esc(p.stamp)}" alt="">`:''}<span>الختم</span></div><div><span>توقيع المرسل</span></div></div>
  <div class="rtr-foot">${esc(s.foot)}${s.free?' · الرقم المجاني '+esc(s.free):''}</div></div>`;}
 
-const TPLS=[{id:'fresh',n:'العصري',d:'بطاقة دائرية بمبلغ كبير وحالة ملونة'},{id:'ticket',n:'التذكرة',d:'مثل بطاقة الصعود: من المرسل إلى المستلم مع كعب'},{id:'tracker',n:'تتبّع الحالة',d:'شريط مراحل الحوالة حتى التسليم'},{id:'boxed',n:'النموذج المربّع',d:'خانات مؤطّرة بالعربي والإنجليزي، مثل يمن اكسبرس'},{id:'bank',n:'إشعار مصرفي',d:'نموذج بنكي رسمي بمربعات بيانات'},{id:'premium',n:'الفاخر',d:'كحلي وذهبي مع علامة مائية للشعار'},{id:'minimal',n:'المؤسسي البسيط',d:'مساحات بيضاء ومبلغ كبير بلون الشركة'},{id:'dual',n:'نسختان',d:'نسخة للعميل ونسخة للمكتب بخط قص'},{id:'chevron',n:'الشعار المائل',d:'ترويسة بألوان الشعار وختم بارز'},{id:'band',n:'الشريط الجانبي',d:'عصري، يبرز المبلغ ورقم الحوالة'},{id:'voucher',n:'سند ثنائي اللغة',d:'عربي وإنجليزي مع التاريخ الهجري'},{id:'cheque',n:'الشيك',d:'بنمط الشيكات مع كعب للأرشفة'},{id:'formal',n:'الرسمي الجدولي',d:'جدول رسمي واضح للطباعة'},{id:'thermal',n:'إيصال حراري 80مم',d:'لطابعات الإيصالات الصغيرة'},{id:'classic',n:'الأصلي',d:'مطابق للنموذج المرفق'}];
+const TPLS=[{id:'aurora',n:'الشفق',d:'ترويسة متدرّجة بلون الشركة وبطاقة مبلغ عائمة'},{id:'secure',n:'الوثيقة المؤمّنة',d:'ورق أمني بزخارف دقيقة ونص مجهري ورقم تسلسلي'},{id:'invoice',n:'الفاتورة الحديثة',d:'تصميم مصرفي حديث بجدول وإجمالي واضح'},{id:'wave',n:'الموجة',d:'موجات بلون الشركة ومبلغ في دائرة بارزة'},{id:'ornate',n:'المزخرف',d:'إطار هندسي إسلامي وخرطوشة للمبلغ'},{id:'night',n:'الكحلي الليلي',d:'خلفية داكنة فاخرة بلمسات ذهبية — للمشاركة'},{id:'ticket',n:'التذكرة',d:'مثل بطاقة الصعود: من المرسل إلى المستلم مع كعب'},{id:'tracker',n:'تتبّع الحالة',d:'شريط مراحل الحوالة حتى التسليم'},{id:'bank',n:'إشعار مصرفي',d:'نموذج بنكي رسمي بمربعات بيانات'},{id:'minimal',n:'المؤسسي البسيط',d:'مساحات بيضاء ومبلغ كبير بلون الشركة'},{id:'dual',n:'نسختان',d:'نسخة للعميل ونسخة للمكتب بخط قص'},{id:'band',n:'الشريط الجانبي',d:'عصري، يبرز المبلغ ورقم الحوالة'},{id:'voucher',n:'سند ثنائي اللغة',d:'عربي وإنجليزي مع التاريخ الهجري'},{id:'formal',n:'الرسمي الجدولي',d:'جدول رسمي واضح للطباعة'},{id:'thermal',n:'إيصال حراري 80مم',d:'لطابعات الإيصالات الصغيرة'}];
 (function(){try{if(!localStorage.getItem('hz_tplmig37')){Object.keys(localStorage).filter(k=>/^hz_tpl_/.test(k)).forEach(k=>localStorage.removeItem(k));localStorage.setItem('hz_tplmig37','1');}}catch(e){}})();
 const TV=()=>{const h=S.tplHidden||[];const L=TPLS.filter(x=>!h.includes(x.id));return L.length?L:TPLS;};
-function viewTpl(t){const co=t?coOf(t):(($('#f-co')&&$('#f-co').value)||curCo());const c=getCo(co);const v=LS.get('hz_tpl_'+co,null)||c.tpl||LS.get('hz_tpl',null)||S.tpl||'chevron';const V=TV();return V.some(x=>x.id===v)?v:V[0].id;}
-function receipt(t,s,tpl){tpl=tpl||viewTpl(t);s=withCo(s,coOf(t));return tpl==='fresh'?rFresh(t,s):tpl==='ticket'?rTicket(t,s):tpl==='tracker'?rTracker(t,s):tpl==='boxed'?rBoxed(t,s):tpl==='bank'?rBank(t,s):tpl==='premium'?rPremium(t,s):tpl==='minimal'?rMinimal(t,s):tpl==='dual'?rDual(t,s):tpl==='chevron'?rChevron(t,s):tpl==='voucher'?rVoucher(t,s):tpl==='thermal'?rThermal(t,s):tpl==='band'?rBand(t,s):tpl==='cheque'?rCheque(t,s):tpl==='formal'?rFormal(t,s):rClassic(t,s);}
+function viewTpl(t){const co=t?coOf(t):(($('#f-co')&&$('#f-co').value)||curCo());const c=getCo(co);const v=LS.get('hz_tpl_'+co,null)||c.tpl||LS.get('hz_tpl',null)||S.tpl||'aurora';const V=TV();const v2=TPL_OLD[v]||v;return V.some(x=>x.id===v2)?v2:V[0].id;}
+const TPL_OLD={fresh:'aurora',classic:'aurora',premium:'secure',chevron:'wave',boxed:'invoice',cheque:'ornate'};
+function receipt(t,s,tpl){tpl=tpl||viewTpl(t);tpl=TPL_OLD[tpl]||tpl;s=withCo(s,coOf(t));return tpl==='aurora'?rAurora(t,s):tpl==='secure'?rSecure(t,s):tpl==='invoice'?rInvoice(t,s):tpl==='wave'?rWave(t,s):tpl==='ornate'?rOrnate(t,s):tpl==='night'?rNight(t,s):tpl==='fresh'?rFresh(t,s):tpl==='ticket'?rTicket(t,s):tpl==='tracker'?rTracker(t,s):tpl==='boxed'?rBoxed(t,s):tpl==='bank'?rBank(t,s):tpl==='premium'?rPremium(t,s):tpl==='minimal'?rMinimal(t,s):tpl==='dual'?rDual(t,s):tpl==='chevron'?rChevron(t,s):tpl==='voucher'?rVoucher(t,s):tpl==='thermal'?rThermal(t,s):tpl==='band'?rBand(t,s):tpl==='cheque'?rCheque(t,s):tpl==='formal'?rFormal(t,s):rClassic(t,s);}
 function P(t,s){const emp=(s.employees||[]).find(e=>e.name===t.employee);const c=CUR[t.currency]||CUR.SAR,fc=CUR[t.feeCurrency]||CUR.YER;
   const hasFee=t.fee!==''&&t.fee!=null;
   return{logo:imgSrc(s.logo),stamp:imgSrc(s.stamp),sig:imgSrc((emp&&emp.sig)||t.empSig),cur:c,feeTxt:hasFee?fmtNum(t.fee)+' '+fc.n:'—',
@@ -4229,7 +4378,7 @@ function rFormal(t,s){const p=P(t,s);return `<div class="rf"><div class="rf-band
  <div class="rf-contact"><span>${esc(s.web)}</span><span>${esc(s.email)}</span><span>الرقم المجاني <b>${esc(s.free)}</b></span><span>${esc(s.addr)}</span><span>تلفون ${esc(s.ph1)} · ${esc(s.ph2)}</span></div>
  <div class="rf-note">${esc(s.foot)}</div></div>`;}
 function sampleT(){return T[0]||{company:curCo(),no:6097968,date:today(),amount:1000,currency:'SAR',words:'ألف ريال سعودي',fee:200,feeCurrency:'YER',recipient:'اسم المستلم',sender:'اسم المرسل',destination:S.dest,employee:(S.employees[0]||{}).name||'',status:'unpaid',createdAt:new Date().toISOString()};}
-function renderGallery(){const sel=draftSet.tpl||'band';const st=Object.assign({},S,draftSet);const t=sampleT();
+function renderGallery(){const sel=TPL_OLD[draftSet.tpl]||draftSet.tpl||'aurora';const st=Object.assign({},S,draftSet);const t=sampleT();
   const hid=S.tplHidden||[];
   $('#tplGallery').innerHTML=TV().map(x=>`<div class="tpl-cell"><button type="button" class="tpl-opt" data-tpl="${x.id}" aria-pressed="${x.id===sel}"><div class="mini"><div>${receipt(t,st,x.id)}</div></div><b>${x.n}</b><span>${x.d}</span></button><button type="button" class="tpl-del" data-tpldel="${x.id}" title="حذف هذا النموذج" aria-label="حذف نموذج ${esc(x.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>`).join('');
   let tb=$('#tplBar');if(!tb){tb=document.createElement('div');tb.id='tplBar';tb.className='tpl-bar';$('#tplGallery').before(tb);}
@@ -4252,14 +4401,14 @@ const FONTS=[
 const fontOf=id=>FONTS.find(f=>f.id===id)||FONTS[0]; // 'modern' (old default) → majalla
 function loadFontCss(f){if(document.getElementById('ff-'+f.id))return;const l=document.createElement('link');l.rel='stylesheet';l.id='ff-'+f.id;l.href='https://fonts.googleapis.com/css2?family='+f.q+'&display=swap';document.head.appendChild(l);}
 function applyFont(id){const f=fontOf(id);loadFontCss(f);const r=document.documentElement.style;
-  const fb=f.fb?`,"${f.fb}"`:'';r.setProperty('--f-ui',`"${f.b}"${fb},"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif`);r.setProperty('--f-disp',`"${f.h}"${fb},"${f.b}",Tahoma,sans-serif`);document.documentElement.classList.toggle('f-majalla',f.id==='majalla');}
+  const fb=f.fb?`,"${f.fb}"`:'';r.setProperty('--f-ui',`"HZDigits","${f.b}"${fb},"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif`);r.setProperty('--f-disp',`"HZDigits","${f.h}"${fb},"${f.b}",Tahoma,sans-serif`);document.documentElement.classList.toggle('f-majalla',f.id==='majalla');}
 function renderFonts(){const sel=fontOf(draftSet.font).id;FONTS.forEach(loadFontCss);
   $('#fontsBox').innerHTML=FONTS.map(f=>`<button type="button" class="fopt" data-font="${f.id}" aria-pressed="${f.id===sel}"><span class="fh" style="font-family:'${f.h}'${f.fb?",'"+f.fb+"'":''},sans-serif">نظام حوالات ١٢٣٤</span><span class="fb" style="font-family:'${f.b}'${f.fb?",'"+f.fb+"'":''},sans-serif">سند إرسال حوالة · 1,250 R.S</span><small>${f.n}${f.tag?' · '+f.tag:''} — ${f.d}</small></button>`).join('');}
 
 
 /* ---------- version & live updates ---------- */
-const APP_VERSION='3.8.0',APP_DATE='2026-11-29';
-const APP_NOTES=['تصميم جديد لنموذج بيانات الحوالة: رأس زمردي، بطاقات منفصلة لكل قسم، حقول أكبر بحواف ناعمة، وزر «إضافة مرسل» أنيق','خط النظام الافتراضي صار Sakkal Majalla (خط ويندوز)، ويمكن تغييره من الإعدادات ← خط النظام','حذف نماذج السندات التي لا تحتاجها من الإعدادات، مع إمكانية استعادتها','رمز QR مخفي افتراضياً، ويمكن إظهاره من الإعدادات','رمز تحقق QR على كل سند مع رمز مطبوع، وشاشة «التحقق من سند» لكشف السند المعدّل أو المزوّر','بحث سريع وأوامر بـ Ctrl+K: رقم الحوالة، المرسل، المستلم، الجوال','«الرقابة الذاتية» في الرئيسية: حوالات لم تُسلَّم منذ 3 أيام، تكرار محتمل، أسماء متشابهة، حوالات بلا جوال','«أرسل سابقاً إلى»: عند كتابة اسم المرسل تظهر مستلموه السابقون لتعبئتهم بضغطة','لكل شركة شكل سند افتراضي خاص بها يتغيّر مع الشعار عند تغيير الشركة','تواقيع بخط يد متصل بدل الاسم المكتوب','أختام جديدة للوكيل مستوحاة من شعار كل شركة (حزمي، الكريمي، القطيبي، المريسي، النجم، يمن اكسبرس) بخلفية شفافة وأثر حبر','تواقيع جاهزة شفافة للموظفين في النسخة المباشرة','«إنشاء توقيع» لكل موظف: كتابة الاسم بخطوط يدوية عربية وإنجليزية، أو الرسم باليد، مع اختيار لون الحبر','نسخ احتياطي تلقائي: تختار المجلد مرة واحدة، ويُرسل النظام نسخة إليه في كل مرة تفتحه مع رسالة بتاريخ التحديث','استرجاع البيانات من ملف نسخة احتياطية مع معاينة قبل الاسترجاع','قفل سريع برمز اختياري بعد فترة عدم استخدام','«سجل العمليات»: من أنشأ وعدّل وغيّر الحالة وحذف، مع سبب الحذف واستعادة المحذوف','«الإقفال اليومي» لكل شركة وعملة مع تصدير PDF و Excel','مشاركة السند عبر واتساب برسالة جاهزة للمستلم','«النسخ السابقة»: نسخة يومية تلقائية وقبل كل حذف أو استيراد، واسترجاع بضغطة مع معاينة','عند أول دخول يسألك النظام أين تحفظ بياناتك، ثم يحفظ تلقائياً','ملف حفظ خفيف (بيانات-الحوالات.json) للنسخة المباشرة على الموقع','هوية «الحيوي»: أخضر غابي مع ليموني وزوايا دائرية','اختيار خط النظام من 8 خطوط عربية','3 أشكال سندات جديدة: التذكرة، العصري، تتبّع الحالة','نشر مباشر عبر GitHub و Vercel مع تنبيه عند صدور تحديث','رقم الإصدار يظهر في الشريط العلوي وفي «عن النظام»'];
+const APP_VERSION='3.9.0',APP_DATE='2026-11-29';
+const APP_NOTES=['6 نماذج سندات جديدة: الشفق، الوثيقة المؤمّنة، الفاتورة الحديثة، الموجة، المزخرف، الكحلي الليلي — بدل العصري والمربّع والفاخر والشعار المائل والشيك والأصلي','نموذج الحوالة: اسم كل حقل على إطاره، مربعات أصغر، وأرقام إنجليزية','نموذج التذكرة: شعار الشركة في الكعب بدل الختم، وحُذف سطر الهاتف السفلي','تصميم جديد لنموذج بيانات الحوالة: رأس زمردي، بطاقات منفصلة لكل قسم، حقول أكبر بحواف ناعمة، وزر «إضافة مرسل» أنيق','خط النظام الافتراضي صار Sakkal Majalla (خط ويندوز)، ويمكن تغييره من الإعدادات ← خط النظام','حذف نماذج السندات التي لا تحتاجها من الإعدادات، مع إمكانية استعادتها','رمز QR مخفي افتراضياً، ويمكن إظهاره من الإعدادات','رمز تحقق QR على كل سند مع رمز مطبوع، وشاشة «التحقق من سند» لكشف السند المعدّل أو المزوّر','بحث سريع وأوامر بـ Ctrl+K: رقم الحوالة، المرسل، المستلم، الجوال','«الرقابة الذاتية» في الرئيسية: حوالات لم تُسلَّم منذ 3 أيام، تكرار محتمل، أسماء متشابهة، حوالات بلا جوال','«أرسل سابقاً إلى»: عند كتابة اسم المرسل تظهر مستلموه السابقون لتعبئتهم بضغطة','لكل شركة شكل سند افتراضي خاص بها يتغيّر مع الشعار عند تغيير الشركة','تواقيع بخط يد متصل بدل الاسم المكتوب','أختام جديدة للوكيل مستوحاة من شعار كل شركة (حزمي، الكريمي، القطيبي، المريسي، النجم، يمن اكسبرس) بخلفية شفافة وأثر حبر','تواقيع جاهزة شفافة للموظفين في النسخة المباشرة','«إنشاء توقيع» لكل موظف: كتابة الاسم بخطوط يدوية عربية وإنجليزية، أو الرسم باليد، مع اختيار لون الحبر','نسخ احتياطي تلقائي: تختار المجلد مرة واحدة، ويُرسل النظام نسخة إليه في كل مرة تفتحه مع رسالة بتاريخ التحديث','استرجاع البيانات من ملف نسخة احتياطية مع معاينة قبل الاسترجاع','قفل سريع برمز اختياري بعد فترة عدم استخدام','«سجل العمليات»: من أنشأ وعدّل وغيّر الحالة وحذف، مع سبب الحذف واستعادة المحذوف','«الإقفال اليومي» لكل شركة وعملة مع تصدير PDF و Excel','مشاركة السند عبر واتساب برسالة جاهزة للمستلم','«النسخ السابقة»: نسخة يومية تلقائية وقبل كل حذف أو استيراد، واسترجاع بضغطة مع معاينة','عند أول دخول يسألك النظام أين تحفظ بياناتك، ثم يحفظ تلقائياً','ملف حفظ خفيف (بيانات-الحوالات.json) للنسخة المباشرة على الموقع','هوية «الحيوي»: أخضر غابي مع ليموني وزوايا دائرية','اختيار خط النظام من 8 خطوط عربية','3 أشكال سندات جديدة: التذكرة، العصري، تتبّع الحالة','نشر مباشر عبر GitHub و Vercel مع تنبيه عند صدور تحديث','رقم الإصدار يظهر في الشريط العلوي وفي «عن النظام»'];
 const HOSTED=/^https?:$/.test(location.protocol);
 try{const hv=document.getElementById('hdrVer');if(hv)hv.textContent='v'+APP_VERSION;}catch(e){}
 function renderAbout(){if(!$('#aboutVer'))return;$('#aboutVer').textContent='v'+APP_VERSION;$('#aboutDate').textContent=APP_DATE;
@@ -4487,7 +4636,7 @@ $('#filePick').addEventListener('change',async()=>{const f=$('#filePick').files[
   try{const ref=await uploadImage(f);if(pickTarget.startsWith('emp:'))draftSet.employees[+pickTarget.slice(4)].sig=ref;else if(pickTarget.startsWith('co:'))draftSet.companies[coIdx][pickTarget.slice(3)]=ref;else draftSet[pickTarget]=ref;
     renderSetImgs();renderEmps();toast('تم رفع الصورة. اضغط «حفظ الإعدادات» لاعتمادها');}catch(e){toast('تعذّر رفع الصورة')}});
 $('#saveSet').onclick=async()=>{const map={agent:'#s-agent',addr:'#s-addr',ph1:'#s-ph1',ph2:'#s-ph2',foot:'#s-foot'};
-  for(const k in map)draftSet[k]=$(map[k]).value.trim();draftSet.cur=$('#s-cur').value;draftSet.feecur=$('#s-feecur').value;draftSet.tpl=draftSet.tpl||'chevron';draftSet.font=draftSet.font||'majalla';draftSet.companies=draftSet.companies.map(c=>Object.assign(c,{name:(c.name||'').trim()||'شركة'}));
+  for(const k in map)draftSet[k]=$(map[k]).value.trim();draftSet.cur=$('#s-cur').value;draftSet.feecur=$('#s-feecur').value;draftSet.tpl=draftSet.tpl||'aurora';draftSet.font=draftSet.font||'majalla';draftSet.companies=draftSet.companies.map(c=>Object.assign(c,{name:(c.name||'').trim()||'شركة'}));
   draftSet.employees=draftSet.employees.filter(e=>e.name.trim()).map(e=>({name:e.name.trim(),sig:e.sig||null}));draftSet.nextNo=S.nextNo;
   try{await saveSettings(draftSet);LS.set('hz_tpl',null);logEvt('settings',null,'حفظ الإعدادات');toast('تم حفظ الإعدادات');renderAll();}catch(e){toast('تعذّر حفظ الإعدادات. التعديل متاح لمالك النظام والمحررين')}};
 
@@ -4684,6 +4833,117 @@ document.addEventListener('click',async e=>{const d=e.target.closest('[data-tpld
     await setTplPrefs({tplHidden:[...new Set([...(S.tplHidden||[]),id])]});logEvt('settings',null,'حذف نموذج السند «'+x.n+'»');toast('حُذف نموذج «'+x.n+'». يمكنك استعادته من أعلى قائمة النماذج');return;}
   const r=e.target.closest('[data-tplres]');if(r){const x=TPLS.find(z=>z.id===r.dataset.tplres);await setTplPrefs({tplHidden:(S.tplHidden||[]).filter(z=>z!==r.dataset.tplres)});logEvt('settings',null,'استعادة نموذج السند «'+(x?x.n:'')+'»');toast('تمت استعادة النموذج');}});
 document.addEventListener('change',async e=>{if(e.target.id==='qrOn'){await setTplPrefs({qrOn:e.target.checked});toast(e.target.checked?'سيظهر رمز QR على السندات':'أُخفي رمز QR من السندات');}});
+
+/* ===== v3.9: six new receipt designs ===== */
+const XI={user:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 21c1.3-4 4.4-6 8-6s6.7 2 8 6"/>',pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+ fee:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',badge:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',hash:'<path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/>',
+ send:'<path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h3"/>',note:'<path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4"/>'};
+const xi=(k,c)=>`<svg class="xi${c?' '+c:''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${XI[k]||''}</svg>`;
+const xSig=(p,t,cls)=>`<div class="${cls}-sig"><div><div class="im">${p.sig?`<img src="${esc(p.sig)}" alt="">`:''}</div><span>توقيع الموظف</span><small>${esc(t.employee||'')}</small></div><div><div class="im">${p.stamp?`<img class="stp" src="${esc(p.stamp)}" alt="">`:''}</div><span>ختم الوكيل</span><small>${esc(p.agent||'')}</small></div><div><div class="im"></div><span>توقيع المرسل</span><small>${esc(t.sender||'')}</small></div></div>`;
+const xFoot=s=>[s.web,s.email,s.free?'الرقم المجاني '+s.free:''].filter(Boolean).map(esc).join(' · ');
+
+/* 1) الشفق — gradient hero, floating amount card */
+function rAurora(t,s){const p=P(t,s);const st=stOf(t);const ac=s.coColor||'#0f6b4a';return `<div class="xa" style="--ac:${esc(ac)}">
+ <header class="xa-hero"><div class="xa-logo">${logoHTML(p,s)}</div>
+  <div class="xa-tt"><span>REMITTANCE RECEIPT</span><h2>سند إرسال حوالة</h2><small>${esc(s.company)} · ${esc(p.agent)}</small></div>
+  <div class="xa-no"><span>رقم الحوالة</span><b>${esc(t.no)}</b><small>${esc(p.date)}</small></div></header>
+ <section class="xa-amt"><div class="xa-amt-main"><span>المبلغ المرسل</span><b><bdi dir="ltr">${esc(p.amt)} <em>${esc(p.cur.c)}</em></bdi></b><p>${esc(t.words)}</p></div>
+  <div class="xa-amt-side"><div><span>رسوم التحويل</span><b>${esc(p.feeTxt)}</b></div><div><span>الحالة</span><b class="xa-st k-${st.k}">${esc(st.n)}</b></div></div></section>
+ <section class="xa-route"><div class="xa-party"><span>${xi('user')} المرسل</span><b>${esc(t.sender)}</b><small dir="ltr">${esc(t.sphone||'')}</small></div>
+  <div class="xa-arrow">${xi('send')}</div>
+  <div class="xa-party"><span>${xi('user')} المستلم</span><b>${esc(t.recipient)}</b><small dir="ltr">${esc(t.rphone||'')}</small></div></section>
+ <section class="xa-chips"><div>${xi('pin')}<span>جهة التحويل</span><b>${esc(t.destination||'—')}</b></div><div>${xi('id')}<span>الموظف</span><b>${esc(t.employee||'—')}</b></div><div>${xi('clock')}<span>وقت الإصدار</span><b class="pts">${esc(p.ts)}</b></div>${t.card?`<div>${xi('id')}<span>رقم البطاقة</span><b dir="ltr">${esc(t.card)}</b></div>`:''}</section>
+ <section class="xa-bot"><div class="xa-bc">${bcFor(t,{h:34,w:200})}</div>${xSig(p,t,'xa')}</section>
+ <footer class="xa-foot">${xFoot(s)}${s.foot?`<p>${esc(s.foot)}</p>`:''}</footer></div>`;}
+
+/* 2) الوثيقة المؤمّنة — guilloche paper, microtext, serial */
+const GUIL=(()=>{let d='';for(let i=0;i<14;i++){const a=6+i*1.4;d+=`<path d="M0 ${60+i*2} ${Array.from({length:21},(_,k)=>`Q ${k*40+20} ${60+i*2+(k%2?-a:a)} ${k*40+40} ${60+i*2}`).join(' ')}" fill="none" stroke="#000" stroke-width=".35" opacity=".5"/>`;}
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="840" height="120" viewBox="0 0 840 120">${d}</svg>`);})();
+function rSecure(t,s){const p=P(t,s);const st=stOf(t);const ac=s.coColor||'#1d3f8f';const micro=(' '+(p.agent||'')+' • '+(s.company||'')+' • REMITTANCE •').repeat(14);return `<div class="xs" style="--ac:${esc(ac)}">
+ <div class="xs-frame"><div class="xs-micro t">${esc(micro)}</div><div class="xs-micro b">${esc(micro)}</div>
+ <div class="xs-guil" style="background-image:url('${GUIL}')"></div>
+ <div class="xs-wm">${p.logo?`<img src="${esc(p.logo)}" alt="">`:''}</div>
+ <header class="xs-head"><div class="xs-logo">${logoHTML(p,s)}</div>
+  <div class="xs-tt"><h2>سند إرسال حوالة مالية</h2><span>MONEY TRANSFER CERTIFICATE</span></div>
+  <div class="xs-serial"><span>No.</span><b dir="ltr">${esc(t.no)}</b></div></header>
+ <div class="xs-amt"><div class="xs-amt-box"><span>المبلغ</span><b><bdi dir="ltr"># ${esc(p.amt)} #</bdi></b><em>${esc(p.cur.n)}</em></div><p><span>فقط:</span> ${esc(t.words)}</p></div>
+ <div class="xs-rows">
+  <div class="xs-r"><span>اسم المرسل</span><b>${esc(t.sender)}</b><span class="sm">جوال</span><b class="sm" dir="ltr">${esc(t.sphone||'—')}</b></div>
+  <div class="xs-r"><span>اسم المستفيد</span><b>${esc(t.recipient)}</b><span class="sm">جوال</span><b class="sm" dir="ltr">${esc(t.rphone||'—')}</b></div>
+  <div class="xs-r"><span>جهة التحويل</span><b>${esc(t.destination||'—')}</b><span class="sm">الرسوم</span><b class="sm">${esc(p.feeTxt)}</b></div>
+  <div class="xs-r"><span>تاريخ الإصدار</span><b>${esc(p.date)} <small class="pts">${esc(p.ts)}</small></b><span class="sm">الحالة</span><b class="sm">${esc(st.n)}</b></div></div>
+ <div class="xs-bot"><div class="xs-seal"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.4"/>${Array.from({length:36},(_,k)=>`<line x1="60" y1="6" x2="60" y2="11" stroke="currentColor" stroke-width="1.2" transform="rotate(${k*10} 60 60)"/>`).join('')}<text x="60" y="56" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">موثّق</text><text x="60" y="72" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" letter-spacing="1">VERIFIED</text></svg></div>
+  ${xSig(p,t,'xs')}<div class="xs-bc">${bcFor(t,{h:30,w:170})}</div></div>
+ <footer class="xs-foot">${xFoot(s)}</footer></div></div>`;}
+
+/* 3) الفاتورة الحديثة — clean fintech invoice */
+function rInvoice(t,s){const p=P(t,s);const st=stOf(t);const ac=s.coColor||'#0f6b4a';const fc=CUR[t.feeCurrency]||CUR.YER;const hasFee=t.fee!==''&&t.fee!=null&&+t.fee>0;return `<div class="xv" style="--ac:${esc(ac)}">
+ <header class="xv-head"><div><div class="xv-logo">${logoHTML(p,s)}</div><small>${esc(p.agent)}${s.addr?' · '+esc(s.addr):''}</small></div>
+  <div class="xv-tt"><h2>إيصال حوالة</h2><span class="xv-st k-${st.k}">${esc(st.n)}</span></div></header>
+ <div class="xv-meta"><div><span>رقم الحوالة</span><b>${esc(t.no)}</b></div><div><span>التاريخ</span><b>${esc(p.date)}</b></div><div><span>وقت الإصدار</span><b class="pts">${esc(p.ts)}</b></div><div><span>الشركة</span><b>${esc(s.company)}</b></div></div>
+ <div class="xv-parties"><div><span>من (المرسل)</span><b>${esc(t.sender)}</b><small dir="ltr">${esc(t.sphone||'')}</small>${t.card?`<small>بطاقة: <bdi dir="ltr">${esc(t.card)}</bdi></small>`:''}</div>
+  <div><span>إلى (المستفيد)</span><b>${esc(t.recipient)}</b><small dir="ltr">${esc(t.rphone||'')}</small><small>${esc(t.destination||'')}</small></div></div>
+ <table class="xv-tbl"><thead><tr><th>البيان</th><th>التفاصيل</th><th>المبلغ</th></tr></thead><tbody>
+  <tr><td>مبلغ الحوالة</td><td>${esc(t.words)}</td><td><bdi dir="ltr">${esc(p.amt)} ${esc(p.cur.c)}</bdi></td></tr>
+  <tr><td>رسوم التحويل</td><td>${hasFee?'تُدفع '+esc(fc.n):'بدون رسوم'}</td><td>${esc(p.feeTxt)}</td></tr></tbody></table>
+ <div class="xv-total"><span>المبلغ المستحق للمستفيد</span><b><bdi dir="ltr">${esc(p.amt)} <em>${esc(p.cur.c)}</em></bdi></b></div>
+ ${t.notes?`<p class="xv-note">${xi('note')} ${esc(t.notes)}</p>`:''}
+ <div class="xv-bot"><div class="xv-bc">${bcFor(t,{h:32,w:190})}</div>${xSig(p,t,'xv')}</div>
+ <footer class="xv-foot">${xFoot(s)}${s.foot?` — ${esc(s.foot)}`:''}</footer></div>`;}
+
+/* 4) الموجة — wave header/footer, round amount badge */
+function rWave(t,s){const p=P(t,s);const st=stOf(t);const ac=s.coColor||'#0f6b4a';const W=(flip)=>`<svg class="xw-wave${flip?' f':''}" viewBox="0 0 1000 120" preserveAspectRatio="none"><path d="M0 0h1000v62c-120 40-260 52-400 22S330 20 200 46 40 96 0 80z" fill="var(--ac)"/><path d="M0 0h1000v40c-150 40-300 40-450 10S250 6 120 40 20 70 0 64z" fill="#fff" opacity=".12"/></svg>`;return `<div class="xw" style="--ac:${esc(ac)}">
+ <header class="xw-head"><div class="xw-logo">${logoHTML(p,s)}</div><div class="xw-tt"><h2>سند إرسال حوالة</h2><span>${esc(s.company)} — Remittance Receipt</span></div><div class="xw-no"><span>رقم الحوالة</span><b>${esc(t.no)}</b></div></header>
+ ${W(0)}
+ <div class="xw-badge"><span>المبلغ</span><b><bdi dir="ltr">${esc(p.amt)}</bdi></b><em>${esc(p.cur.n)}</em></div>
+ <p class="xw-words">${esc(t.words)}</p>
+ <div class="xw-grid">
+  <div>${xi('user')}<span>المرسل</span><b>${esc(t.sender)}</b><small dir="ltr">${esc(t.sphone||'')}</small></div>
+  <div>${xi('user')}<span>المستلم</span><b>${esc(t.recipient)}</b><small dir="ltr">${esc(t.rphone||'')}</small></div>
+  <div>${xi('cal')}<span>التاريخ</span><b>${esc(p.date)}</b><small class="pts">${esc(p.ts)}</small></div>
+  <div>${xi('pin')}<span>جهة التحويل</span><b>${esc(t.destination||'—')}</b></div>
+  <div>${xi('fee')}<span>رسوم التحويل</span><b>${esc(p.feeTxt)}</b></div>
+  <div>${xi('badge')}<span>الحالة</span><b>${esc(st.n)}</b></div></div>
+ <div class="xw-bot"><div class="xw-bc">${bcFor(t,{h:30,w:180})}</div>${xSig(p,t,'xw')}</div>
+ <footer class="xw-foot">${W(1)}<div>${xFoot(s)}</div></footer></div>`;}
+
+/* 5) المزخرف — Islamic geometric border, cartouche amount */
+const STAR=c=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36"><g fill="none" stroke="${c}" stroke-width="1.3"><rect x="9" y="9" width="18" height="18"/><rect x="9" y="9" width="18" height="18" transform="rotate(45 18 18)"/><circle cx="18" cy="18" r="3.2"/></g></svg>`);
+function rOrnate(t,s){const p=P(t,s);const st=stOf(t);const ac=s.coColor||'#7a1f2b';const R=`<svg viewBox="0 0 60 60"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="30" cy="30" r="26"/><circle cx="30" cy="30" r="17"/>${Array.from({length:8},(_,k)=>`<ellipse cx="30" cy="17" rx="5" ry="11" transform="rotate(${k*45} 30 30)"/>`).join('')}<circle cx="30" cy="30" r="4" fill="currentColor"/></g></svg>`;return `<div class="xo" style="--ac:${esc(ac)}">
+ <div class="xo-border" style="background-image:url('${STAR(ac)}')"></div>
+ <div class="xo-in">${['tl','tr','bl','br'].map(k=>`<i class="xo-c ${k}">${R}</i>`).join('')}
+ <header class="xo-head"><div class="xo-logo">${logoHTML(p,s)}</div><div class="xo-tt"><small>${esc(p.agent)}</small><h2>سند إرسال حوالة</h2><div class="xo-orn"><i></i>✦<i></i></div></div><div class="xo-no"><span>رقم الحوالة</span><b>${esc(t.no)}</b><span>${esc(p.date)}</span></div></header>
+ <div class="xo-cart"><span>مبلغ وقدره</span><b><bdi dir="ltr">${esc(p.amt)} ${esc(p.cur.c)}</bdi></b><em>${esc(t.words)}</em></div>
+ <div class="xo-rows">
+  <div><span>المرسل</span><b>${esc(t.sender)}</b></div><div><span>جوال المرسل</span><b dir="ltr">${esc(t.sphone||'—')}</b></div>
+  <div><span>المستفيد</span><b>${esc(t.recipient)}</b></div><div><span>جوال المستفيد</span><b dir="ltr">${esc(t.rphone||'—')}</b></div>
+  <div><span>جهة التحويل</span><b>${esc(t.destination||'—')}</b></div><div><span>رسوم التحويل</span><b>${esc(p.feeTxt)}</b></div>
+  <div><span>الحالة</span><b>${esc(st.n)}</b></div><div><span>وقت الإصدار</span><b class="pts">${esc(p.ts)}</b></div></div>
+ <div class="xo-bot">${xSig(p,t,'xo')}<div class="xo-bc">${bcFor(t,{h:28,w:170})}</div></div>
+ <footer class="xo-foot">${xFoot(s)}</footer></div></div>`;}
+
+/* 6) الكحلي الليلي — dark luxury with gold */
+function rNight(t,s){const p=P(t,s);const st=stOf(t);const ac=s.coColor||'#0f6b4a';return `<div class="xn" style="--ac:${esc(ac)}">
+ <div class="xn-glow a"></div><div class="xn-glow b"></div>
+ <header class="xn-head"><div class="xn-logo">${logoHTML(p,s)}</div><div class="xn-tt"><span>PRIVATE REMITTANCE</span><h2>سند إرسال حوالة</h2></div><div class="xn-no"><span>رقم الحوالة</span><b>${esc(t.no)}</b></div></header>
+ <div class="xn-amt"><span>المبلغ المرسل</span><b><bdi dir="ltr">${esc(p.amt)}<em>${esc(p.cur.c)}</em></bdi></b><p>${esc(t.words)}</p></div>
+ <div class="xn-cards">
+  <div class="xn-c"><span>المرسل</span><b>${esc(t.sender)}</b><small dir="ltr">${esc(t.sphone||'')}</small></div>
+  <div class="xn-c"><span>المستلم</span><b>${esc(t.recipient)}</b><small dir="ltr">${esc(t.rphone||'')}</small></div>
+  <div class="xn-c"><span>التاريخ</span><b>${esc(p.date)}</b><small class="pts">${esc(p.ts)}</small></div>
+  <div class="xn-c"><span>جهة التحويل</span><b>${esc(t.destination||'—')}</b></div>
+  <div class="xn-c"><span>الرسوم</span><b>${esc(p.feeTxt)}</b></div>
+  <div class="xn-c"><span>الحالة</span><b>${esc(st.n)}</b></div></div>
+ <div class="xn-bot"><div class="xn-bc">${bcFor(t,{h:32,w:190})}</div>${xSig(p,t,'xn')}</div>
+ <footer class="xn-foot">${esc(s.company)} · ${xFoot(s)}</footer></div>`;}
+
+/* v3.9: label text sits on the field border; compact widths; English digits */
+(function(){const f=document.getElementById('tf');if(!f)return;
+  f.querySelectorAll('label.f,div.f.lbl').forEach(l=>{if(l.querySelector('.lt'))return;const n=[...l.childNodes].find(x=>x.nodeType===3&&x.textContent.trim());if(!n)return;const sp=document.createElement('span');sp.className='lt';sp.textContent=n.textContent.trim();l.insertBefore(sp,n);n.remove();});
+  [].forEach(([id,c])=>{const e=document.getElementById(id);if(e)e.closest('.f').classList.add(c);});
+  f.querySelectorAll('input[type=number],input[type=date],input[type=tel],#f-no,#f-card').forEach(i=>{i.lang='en';i.setAttribute('inputmode',i.type==='tel'?'tel':i.type==='date'?'none':'decimal');});
+  const d=document.getElementById('f-date');if(d)d.removeAttribute('inputmode');})();
 
 const PT={home:['لوحة التحكم','الرئيسية'],new:['العمليات','حوالة جديدة'],log:['السجلات','سجل الحوالات'],close:['التقارير','الإقفال اليومي'],set:['النظام','الإعدادات']};
 function showTab(n){$('#pTitle').textContent=PT[n][1];$('#pEyebrow').textContent=PT[n][0];document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n));
