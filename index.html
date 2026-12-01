@@ -960,7 +960,7 @@ html.f-majalla body{font-size:1.12em}html.f-majalla .hd,html.f-majalla h1,html.f
 <div class="app">
   <header class="appbar">
     <div class="appbar-in">
-      <div class="logo"><svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="var(--brand)"/><circle cx="17" cy="22" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="27" cy="22" r="8.5" fill="none" stroke="#9fe870" stroke-width="2.4"/><path d="M21.5 15.2a8.5 8.5 0 0 1 0 13.6" fill="none" stroke="#fff" stroke-width="2.4"/></svg><div><h1><span id="hdrName">نظام حوالات</span><span class="ver" id="hdrVer">v3.10.0</span></h1><small id="hdrAgent"></small></div><img id="hdrLogo" alt="" hidden></div>
+      <div class="logo"><svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="var(--brand)"/><circle cx="17" cy="22" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="27" cy="22" r="8.5" fill="none" stroke="#9fe870" stroke-width="2.4"/><path d="M21.5 15.2a8.5 8.5 0 0 1 0 13.6" fill="none" stroke="#fff" stroke-width="2.4"/></svg><div><h1><span id="hdrName">نظام حوالات</span><span class="ver" id="hdrVer">v3.11.0</span></h1><small id="hdrAgent"></small></div><img id="hdrLogo" alt="" hidden></div>
       <nav class="tabs" role="tablist" aria-label="أقسام النظام">
         <button role="tab" data-tab="home" aria-selected="true" id="tab-home"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg><span>الرئيسية</span></button>
         <button role="tab" data-tab="new" aria-selected="false" id="tab-new"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg><span>حوالة جديدة</span></button>
@@ -1008,12 +1008,12 @@ html.f-majalla body{font-size:1.12em}html.f-majalla .hd,html.f-majalla h1,html.f
       </div></fieldset>
       <fieldset class="fs"><legend><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg><span>المرسل</span></legend><div class="fields">
         <div class="f full lbl">اسم المرسل <span class="hint">اختر من الأسماء المحفوظة أو أضف اسماً جديداً</span><span class="inline"><span class="combo" data-combo="sender"><input id="f-sender" required autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cl-sender" placeholder="اختر المرسل من القائمة أو اكتب اسماً"><button type="button" class="combo-btn" data-combo-toggle="sender" aria-label="عرض قائمة الأسماء" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="combo-list" id="cl-sender" role="listbox" hidden></div></span><button type="button" class="btn sm keep" data-keep="sender" title="حفظ الاسم في القائمة أو إضافة اسم جديد"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>إضافة مرسل</span></button></span></div>
-        <label class="f">رقم جوال المرسل<input id="f-sphone" type="tel" dir="ltr" inputmode="tel"></label>
+        <label class="f">رقم جوال المرسل *<input id="f-sphone" required type="tel" dir="ltr" inputmode="tel"></label>
         <label class="f">رقم البطاقة<input id="f-card" dir="ltr"></label>
       </div></fieldset>
       <fieldset class="fs"><legend><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.9-5.5 7-5.5s5.8 1.9 7 5.5"/><path d="M18 4v4M16 6h4"/></svg><span>المستلم</span></legend><div class="fields">
         <div class="f full lbl">اسم المستلم<span class="inline"><span class="combo" data-combo="recipient"><input id="f-recipient" required autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cl-recipient" placeholder="اختر المستلم من القائمة أو اكتب اسماً"><button type="button" class="combo-btn" data-combo-toggle="recipient" aria-label="عرض قائمة الأسماء" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="combo-list" id="cl-recipient" role="listbox" hidden></div></span><button type="button" class="btn sm keep" data-keep="recipient" title="حفظ الاسم في القائمة أو إضافة اسم جديد"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>إضافة مستلم</span></button></span></div>
-        <label class="f">رقم جوال المستلم<input id="f-rphone" type="tel" dir="ltr" inputmode="tel"></label>
+        <label class="f">رقم جوال المستلم *<input id="f-rphone" required type="tel" dir="ltr" inputmode="tel"></label>
         <label class="f">جهة التحويل<input id="f-dest"></label>
       </div></fieldset>
       <fieldset class="fs"><legend><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></svg><span>التنفيذ</span></legend><div class="fields">
@@ -3894,8 +3894,11 @@ let editing=null; let lastSaved=null; let wordsTouched=false; let draftSet=null;
 /* ---------- storage ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(window.__ON_SAVE&&/^hz_(settings|transfers|contacts|log)$/.test(k))window.__ON_SAVE(k)}};
 function loadLocal(){S=normalize(LS.get('hz_settings',{}));T=LS.get('hz_transfers',[]);C=LS.get('hz_contacts',[]);}
-async function addContact(name,type){name=(name||'').trim();if(!name)return false;if(C.some(c=>c.name===name&&c.type===type))return 'dup';
-  const c={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,type,at:new Date().toISOString()};
+async function addContact(name,type,ex){name=(name||'').trim();if(!name)return false;ex=ex||{};
+  const old=C.find(c=>c.name===name&&c.type===type);
+  if(old){const ch=['phone','card','dest'].filter(k=>ex[k]!=null&&ex[k]!==''&&ex[k]!==old[k]);if(!ch.length)return 'dup';ch.forEach(k=>old[k]=ex[k]);old.at=new Date().toISOString();
+    if(sync)await db.collection('contacts').doc(old.id).set(old);else{LS.set('hz_contacts',C);renderAll();}return 'upd';}
+  const c={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,type,at:new Date().toISOString()};['phone','card','dest'].forEach(k=>{if(ex[k])c[k]=ex[k];});
   if(sync)await db.collection('contacts').doc(c.id).set(c);else{C.push(c);LS.set('hz_contacts',C);renderAll();}return true;}
 async function delContact(id){if(sync)await db.collection('contacts').doc(id).delete();else{if(window.__ON_DEL)window.__ON_DEL('c',id);C=C.filter(c=>c.id!==id);LS.set('hz_contacts',C);renderAll();}}
 const IMG={};
@@ -3949,7 +3952,7 @@ function seqNo(co){co=co||($('#f-co')&&$('#f-co').value)||curCo();const m=T.filt
 function rClassic(t,s){
   const emp=(s.employees||[]).find(e=>e.name===t.employee);
   const sig=imgSrc((emp&&emp.sig)||t.empSig);
-  const logo=imgSrc(s.logo), stamp=imgSrc(s.stamp);
+  const logo=imgSrc(s.logo), stamp=imgSrc(s.logo)||imgSrc(s.stamp);
   const c=CUR[t.currency]||CUR.SAR, fc=CUR[t.feeCurrency]||CUR.YER;
   return `<div class="rc">
   ${t.status==='paid'?'<div class="rc-status">مسلّمة</div>':''}
@@ -4236,7 +4239,7 @@ function receipt(t,s,tpl){tpl=tpl||viewTpl(t);tpl=TPL_OLD[tpl]||tpl;s=withCo(s,c
 function receipt0(t,s,tpl){return tpl==='plain'?yPlain(t,s):tpl==='line'?yLine(t,s):tpl==='cband'?yBand(t,s):tpl==='letter'?yLetter(t,s):tpl==='cols'?yCols(t,s):tpl==='compact'?yCompact(t,s):tpl==='fresh'?rFresh(t,s):tpl==='ticket'?rTicket(t,s):tpl==='tracker'?rTracker(t,s):tpl==='boxed'?rBoxed(t,s):tpl==='bank'?rBank(t,s):tpl==='premium'?rPremium(t,s):tpl==='minimal'?rMinimal(t,s):tpl==='dual'?rDual(t,s):tpl==='chevron'?rChevron(t,s):tpl==='voucher'?rVoucher(t,s):tpl==='thermal'?rThermal(t,s):tpl==='band'?rBand(t,s):tpl==='cheque'?rCheque(t,s):tpl==='formal'?rFormal(t,s):rClassic(t,s);}
 function P(t,s){const emp=(s.employees||[]).find(e=>e.name===t.employee);const c=CUR[t.currency]||CUR.SAR,fc=CUR[t.feeCurrency]||CUR.YER;
   const hasFee=t.fee!==''&&t.fee!=null;
-  return{logo:imgSrc(s.logo),stamp:imgSrc(s.stamp),sig:imgSrc((emp&&emp.sig)||t.empSig),cur:c,feeTxt:hasFee?fmtNum(t.fee)+' '+fc.n:'—',
+  return{logo:imgSrc(s.logo),stamp:imgSrc(s.logo)||imgSrc(s.stamp),sig:imgSrc((emp&&emp.sig)||t.empSig),cur:c,feeTxt:hasFee?fmtNum(t.fee)+' '+fc.n:'—',
     amt:fmtNum(t.amount),date:fmtDate(t.date),ts:fmtStamp(t.createdAt),agent:t.agent||s.agent,paid:t.status==='paid'};}
 const logoHTML=(p,s)=>p.logo?`<img src="${esc(p.logo)}" alt="">`:`<span class="ph wm" style="--cc:${esc(s.coColor||'#c8102e')}">${esc(s.company)}</span>`;
 function rBand(t,s){const p=P(t,s);return `<div class="rb">
@@ -4345,8 +4348,8 @@ function renderFonts(){const sel=fontOf(draftSet.font).id;FONTS.forEach(loadFont
 
 
 /* ---------- version & live updates ---------- */
-const APP_VERSION='3.10.0',APP_DATE='2026-11-29';
-const APP_NOTES=['عادت النماذج السابقة (العصري، المربّع، الفاخر، الشعار المائل، الشيك، الأصلي)','6 نماذج جديدة بسيطة وهادئة: البسيط، الخطّي، الترويسة الملوّنة، الرسالة، العمودين، المختصر','ختم الوكيل: شعار الشركة فوق الختم في السندات','نموذج الحوالة: اسم كل حقل على إطاره، مربعات أصغر، وأرقام إنجليزية','نموذج التذكرة: شعار الشركة في الكعب بدل الختم، وحُذف سطر الهاتف السفلي','تصميم جديد لنموذج بيانات الحوالة: رأس زمردي، بطاقات منفصلة لكل قسم، حقول أكبر بحواف ناعمة، وزر «إضافة مرسل» أنيق','خط النظام الافتراضي صار Sakkal Majalla (خط ويندوز)، ويمكن تغييره من الإعدادات ← خط النظام','حذف نماذج السندات التي لا تحتاجها من الإعدادات، مع إمكانية استعادتها','رمز QR مخفي افتراضياً، ويمكن إظهاره من الإعدادات','رمز تحقق QR على كل سند مع رمز مطبوع، وشاشة «التحقق من سند» لكشف السند المعدّل أو المزوّر','بحث سريع وأوامر بـ Ctrl+K: رقم الحوالة، المرسل، المستلم، الجوال','«الرقابة الذاتية» في الرئيسية: حوالات لم تُسلَّم منذ 3 أيام، تكرار محتمل، أسماء متشابهة، حوالات بلا جوال','«أرسل سابقاً إلى»: عند كتابة اسم المرسل تظهر مستلموه السابقون لتعبئتهم بضغطة','لكل شركة شكل سند افتراضي خاص بها يتغيّر مع الشعار عند تغيير الشركة','تواقيع بخط يد متصل بدل الاسم المكتوب','أختام جديدة للوكيل مستوحاة من شعار كل شركة (حزمي، الكريمي، القطيبي، المريسي، النجم، يمن اكسبرس) بخلفية شفافة وأثر حبر','تواقيع جاهزة شفافة للموظفين في النسخة المباشرة','«إنشاء توقيع» لكل موظف: كتابة الاسم بخطوط يدوية عربية وإنجليزية، أو الرسم باليد، مع اختيار لون الحبر','نسخ احتياطي تلقائي: تختار المجلد مرة واحدة، ويُرسل النظام نسخة إليه في كل مرة تفتحه مع رسالة بتاريخ التحديث','استرجاع البيانات من ملف نسخة احتياطية مع معاينة قبل الاسترجاع','قفل سريع برمز اختياري بعد فترة عدم استخدام','«سجل العمليات»: من أنشأ وعدّل وغيّر الحالة وحذف، مع سبب الحذف واستعادة المحذوف','«الإقفال اليومي» لكل شركة وعملة مع تصدير PDF و Excel','مشاركة السند عبر واتساب برسالة جاهزة للمستلم','«النسخ السابقة»: نسخة يومية تلقائية وقبل كل حذف أو استيراد، واسترجاع بضغطة مع معاينة','عند أول دخول يسألك النظام أين تحفظ بياناتك، ثم يحفظ تلقائياً','ملف حفظ خفيف (بيانات-الحوالات.json) للنسخة المباشرة على الموقع','هوية «الحيوي»: أخضر غابي مع ليموني وزوايا دائرية','اختيار خط النظام من 8 خطوط عربية','3 أشكال سندات جديدة: التذكرة، العصري، تتبّع الحالة','نشر مباشر عبر GitHub و Vercel مع تنبيه عند صدور تحديث','رقم الإصدار يظهر في الشريط العلوي وفي «عن النظام»'];
+const APP_VERSION='3.11.0',APP_DATE='2026-11-29';
+const APP_NOTES=['المرسل والمستلم يُحفظان مع رقم الجوال (إجباري) والبطاقة/جهة التحويل، وتُعبّأ تلقائياً عند اختيار الاسم','الختم في جميع السندات صار شعار الشركة المختارة','عادت النماذج السابقة (العصري، المربّع، الفاخر، الشعار المائل، الشيك، الأصلي)','6 نماذج جديدة بسيطة وهادئة: البسيط، الخطّي، الترويسة الملوّنة، الرسالة، العمودين، المختصر','نموذج الحوالة: اسم كل حقل على إطاره، مربعات أصغر، وأرقام إنجليزية','نموذج التذكرة: شعار الشركة في الكعب بدل الختم، وحُذف سطر الهاتف السفلي','تصميم جديد لنموذج بيانات الحوالة: رأس زمردي، بطاقات منفصلة لكل قسم، حقول أكبر بحواف ناعمة، وزر «إضافة مرسل» أنيق','خط النظام الافتراضي صار Sakkal Majalla (خط ويندوز)، ويمكن تغييره من الإعدادات ← خط النظام','حذف نماذج السندات التي لا تحتاجها من الإعدادات، مع إمكانية استعادتها','رمز QR مخفي افتراضياً، ويمكن إظهاره من الإعدادات','رمز تحقق QR على كل سند مع رمز مطبوع، وشاشة «التحقق من سند» لكشف السند المعدّل أو المزوّر','بحث سريع وأوامر بـ Ctrl+K: رقم الحوالة، المرسل، المستلم، الجوال','«الرقابة الذاتية» في الرئيسية: حوالات لم تُسلَّم منذ 3 أيام، تكرار محتمل، أسماء متشابهة، حوالات بلا جوال','«أرسل سابقاً إلى»: عند كتابة اسم المرسل تظهر مستلموه السابقون لتعبئتهم بضغطة','لكل شركة شكل سند افتراضي خاص بها يتغيّر مع الشعار عند تغيير الشركة','تواقيع بخط يد متصل بدل الاسم المكتوب','أختام جديدة للوكيل مستوحاة من شعار كل شركة (حزمي، الكريمي، القطيبي، المريسي، النجم، يمن اكسبرس) بخلفية شفافة وأثر حبر','تواقيع جاهزة شفافة للموظفين في النسخة المباشرة','«إنشاء توقيع» لكل موظف: كتابة الاسم بخطوط يدوية عربية وإنجليزية، أو الرسم باليد، مع اختيار لون الحبر','نسخ احتياطي تلقائي: تختار المجلد مرة واحدة، ويُرسل النظام نسخة إليه في كل مرة تفتحه مع رسالة بتاريخ التحديث','استرجاع البيانات من ملف نسخة احتياطية مع معاينة قبل الاسترجاع','قفل سريع برمز اختياري بعد فترة عدم استخدام','«سجل العمليات»: من أنشأ وعدّل وغيّر الحالة وحذف، مع سبب الحذف واستعادة المحذوف','«الإقفال اليومي» لكل شركة وعملة مع تصدير PDF و Excel','مشاركة السند عبر واتساب برسالة جاهزة للمستلم','«النسخ السابقة»: نسخة يومية تلقائية وقبل كل حذف أو استيراد، واسترجاع بضغطة مع معاينة','عند أول دخول يسألك النظام أين تحفظ بياناتك، ثم يحفظ تلقائياً','ملف حفظ خفيف (بيانات-الحوالات.json) للنسخة المباشرة على الموقع','هوية «الحيوي»: أخضر غابي مع ليموني وزوايا دائرية','اختيار خط النظام من 8 خطوط عربية','3 أشكال سندات جديدة: التذكرة، العصري، تتبّع الحالة','نشر مباشر عبر GitHub و Vercel مع تنبيه عند صدور تحديث','رقم الإصدار يظهر في الشريط العلوي وفي «عن النظام»'];
 const HOSTED=/^https?:$/.test(location.protocol);
 try{const hv=document.getElementById('hdrVer');if(hv)hv.textContent='v'+APP_VERSION;}catch(e){}
 function renderAbout(){if(!$('#aboutVer'))return;$('#aboutVer').textContent='v'+APP_VERSION;$('#aboutDate').textContent=APP_DATE;
@@ -4412,6 +4415,10 @@ $('#genNo').onclick=()=>{$('#f-no').value=randNo();updatePreview();toast('رقم
 $('#tf').addEventListener('submit',async e=>{e.preventDefault();
   const isUpd=e.submitter&&e.submitter.id==='updBtn';if(isUpd&&editing==null){toast('لا توجد حوالة محفوظة لتحديثها');return;}
   const f=formData(); if(!f.no||!f.amount){toast('أدخل رقم الحوالة والمبلغ');return;}
+  if(!f.sender||!f.recipient){toast('اكتب اسم المرسل والمستلم');($('#f-sender').value.trim()?$('#f-recipient'):$('#f-sender')).focus();return;}
+  f.sphone=phClean(f.sphone);f.rphone=phClean(f.rphone);
+  if(!phOk(f.sphone)){toast('رقم جوال المرسل إجباري');$('#f-sphone').focus();return;}
+  if(!phOk(f.rphone)){toast('رقم جوال المستلم إجباري');$('#f-rphone').focus();return;}
   if((editing==null||editing!==tkey(f))&&T.some(x=>tkey(x)===tkey(f))){toast('رقم الحوالة '+f.no+' مستخدم لدى '+getCo(f.company).name+'، تم اقتراح رقم جديد');$('#f-no').value=nextNo();return;}
   const emp=(S.employees||[]).find(x=>x.name===f.employee);
   const t=Object.assign(f,{createdAt:(editing!=null&&lastSaved)?lastSaved.createdAt:new Date().toISOString(),
@@ -4421,7 +4428,7 @@ $('#tf').addEventListener('submit',async e=>{e.preventDefault();
   if(editing!=null&&editing!==tkey(t)){const old=T.find(x=>tkey(x)===editing);if(old)await deleteTransfer(old);}
   editing=tkey(t);lastSaved=t;
   $('#saveBtn').disabled=true;
-  try{await saveTransfer(t);if(prevLs&&prevEd!=null){const ch=diffT(prevLs,t);if(ch.length)logEvt('edit',t,ch.join(' · '),{before:prevLs});}else logEvt('create',t,`${fmtNum(t.amount)} ${(CUR[t.currency]||{}).n||''} · من ${t.sender} إلى ${t.recipient}`);
+  try{await saveTransfer(t);try{await addContact(t.sender,'sender',{phone:t.sphone,card:t.card||''});await addContact(t.recipient,'recipient',{phone:t.rphone,dest:t.destination||''});}catch(err){}if(prevLs&&prevEd!=null){const ch=diffT(prevLs,t);if(ch.length)logEvt('edit',t,ch.join(' · '),{before:prevLs});}else logEvt('create',t,`${fmtNum(t.amount)} ${(CUR[t.currency]||{}).n||''} · من ${t.sender} إلى ${t.recipient}`);
     lastSaved=t;editing=tkey(t);$('#formTitle').textContent='الحوالة '+t.no+' · '+getCo(t.company).name;setBtns();updatePreview();toast((isUpd?'تم تحديث الحوالة ':'تم حفظ الحوالة ')+t.no);}
   catch(err){editing=prevEd;lastSaved=prevLs;toast('تعذّر الحفظ: '+(err&&err.message||'تحقق من الاتصال'));}
   $('#saveBtn').disabled=false;});
@@ -4816,7 +4823,7 @@ function yCompact(t,s){const p=P(t,s);const st=stOf(t);return `<div class="yf" s
  <dl><div><dt>المرسل</dt><dd>${esc(t.sender)}</dd></div><div><dt>المستلم</dt><dd>${esc(t.recipient)}</dd></div><div><dt>جوال المستلم</dt><dd dir="ltr">${esc(t.rphone||'—')}</dd></div><div><dt>جهة التحويل</dt><dd>${esc(t.destination||'—')}</dd></div><div><dt>الرسوم</dt><dd>${esc(p.feeTxt)}</dd></div><div><dt>الحالة</dt><dd>${esc(st.n)}</dd></div></dl>
  ${ySig(p,t,'yf-s')}<div class="bc">${bcFor(t,{h:26,w:150})}</div><footer>${yFoot(s)}</footer></div>`;}
 /* agent stamp: company logo shown above the stamp (all designs except the ticket, which already has the logo) */
-function withLogoStamp(html,s,tpl){if(!['plain','line','cband','letter','cols','compact','band'].includes(tpl))return html;const st=imgSrc(s.stamp),lg=imgSrc(s.logo);if(!st||!lg)return html;const key='src="'+esc(st)+'"';let out='',i=0;
+function withLogoStamp(html,s,tpl){return html;if(!['plain','line','cband','letter','cols','compact','band'].includes(tpl))return html;const st=imgSrc(s.stamp),lg=imgSrc(s.logo);if(!st||!lg)return html;const key='src="'+esc(st)+'"';let out='',i=0;
   while(true){const k=html.indexOf(key,i);if(k<0){out+=html.slice(i);break;}const a=html.lastIndexOf('<img',k),b=html.indexOf('>',k);if(a<i||b<0){out+=html.slice(i,k+key.length);i=k+key.length;continue;}
     out+=html.slice(i,a)+`<span class="lgstp"><img class="lgstp-l" src="${esc(lg)}" alt="">${html.slice(a,b+1)}</span>`;i=b+1;}
   return out;}
@@ -4845,7 +4852,7 @@ function renderAll(){
   const fe=$('#fEmp').value;empOptions($('#fEmp'),fe,true);
   const names=k=>[...new Set(C.filter(c=>c.type===k).map(c=>c.name).concat(T.map(t=>t[k])).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join('');
   $('#dl-recipients').innerHTML=names('recipient');$('#dl-senders').innerHTML=names('sender');
-  const chips=k=>{const l=C.filter(c=>c.type===k).sort((a,b)=>a.name.localeCompare(b.name,'ar'));return l.length?l.map(c=>`<span class="ct">${esc(c.name)}<button type="button" data-delct="${c.id}" aria-label="حذف ${esc(c.name)}">×</button></span>`).join(''):'<span class="hint">لا توجد أسماء محفوظة بعد</span>';};
+  const chips=k=>{const l=C.filter(c=>c.type===k).sort((a,b)=>a.name.localeCompare(b.name,'ar'));return l.length?l.map(c=>`<span class="ct"><span data-edct="${c.id}" title="تعديل" style="cursor:pointer">${esc(c.name)}${c.phone?` <small dir="ltr" style="opacity:.7">${esc(c.phone)}</small>`:' <small style="color:#b42318">بلا جوال</small>'}</span><button type="button" data-delct="${c.id}" aria-label="حذف ${esc(c.name)}">×</button></span>`).join(''):'<span class="hint">لا توجد أسماء محفوظة بعد</span>';};
   $('#ctSender').innerHTML=chips('sender');$('#ctRecipient').innerHTML=chips('recipient');
   empOptions($('#curEmp'),curEmp());
   const fsv=$('#fStatus').value;statusOptions($('#fStatus'),fsv,true);
@@ -4871,7 +4878,7 @@ function openCombo(k,showAll){const inp=$('#f-'+k),list=$('#cl-'+k);const q=show
   if(!h)h=`<div class="none">لا توجد أسماء محفوظة بعد. اكتب الاسم ثم اضغط «إضافة ${lbl}».</div>`;
   list.innerHTML=h;list.hidden=false;inp.setAttribute('aria-expanded','true');comboActive=-1;}
 function closeCombos(){document.querySelectorAll('.combo-list').forEach(l=>{l.hidden=true;});document.querySelectorAll('.combo input').forEach(i=>i.setAttribute('aria-expanded','false'));}
-function pickCombo(k,v){$('#f-'+k).value=v;closeCombos();const last=T.find(t=>t[k]===v);if(last){if(k==='sender'){if(!$('#f-sphone').value)$('#f-sphone').value=last.sphone||'';if(!$('#f-card').value)$('#f-card').value=last.card||'';}else if(!$('#f-rphone').value)$('#f-rphone').value=last.rphone||'';}$('#f-'+k).dispatchEvent(new Event('input',{bubbles:true}));updatePreview();}
+function pickCombo(k,v){$('#f-'+k).value=v;closeCombos();const sc=C.find(c=>c.type===k&&c.name===v);if(sc&&sc.phone){if(k==='sender'){$('#f-sphone').value=sc.phone;if(sc.card&&!$('#f-card').value)$('#f-card').value=sc.card;}else{$('#f-rphone').value=sc.phone;const fd=$('#f-dest');if(sc.dest&&fd&&!fd.value)fd.value=sc.dest;}}const last=[...T].reverse().find(t=>t[k]===v);if(last){if(k==='sender'){if(!$('#f-sphone').value)$('#f-sphone').value=last.sphone||'';if(!$('#f-card').value)$('#f-card').value=last.card||'';}else if(!$('#f-rphone').value)$('#f-rphone').value=last.rphone||'';}$('#f-'+k).dispatchEvent(new Event('input',{bubbles:true}));updatePreview();}
 ['sender','recipient'].forEach(k=>{const inp=$('#f-'+k);
   inp.addEventListener('focus',()=>openCombo(k,false));inp.addEventListener('click',()=>openCombo(k,false));
   inp.addEventListener('input',()=>{if(document.activeElement===inp)openCombo(k,false);});
@@ -4883,21 +4890,44 @@ function pickCombo(k,v){$('#f-'+k).value=v;closeCombos();const last=T.find(t=>t[
 document.addEventListener('mousedown',e=>{const t=e.target.closest('[data-combo-toggle]');
   if(t){e.preventDefault();const k=t.dataset.comboToggle;if($('#cl-'+k).hidden){$('#f-'+k).focus({preventScroll:true});openCombo(k,true);}else closeCombos();return;}
   const o=e.target.closest('.combo-list .opt');if(o){e.preventDefault();const k=o.closest('.combo').dataset.combo;
-    if(o.dataset.add){const v=$('#f-'+k).value.trim();addContact(v,k).then(()=>{toast('تم حفظ '+(k==='sender'?'المرسل':'المستلم')+': '+v);renderAll();}).catch(()=>toast('تعذّر حفظ الاسم'));closeCombos();}
+    if(o.dataset.add){const v=$('#f-'+k).value.trim();closeCombos();contactModal(k,v,true);}
     else pickCombo(k,o.dataset.v);return;}
   if(!e.target.closest('.combo'))closeCombos();});
 
 /* ---------- saved names & employees ---------- */
+/* ---------- add / edit a saved sender or recipient (phone is required) ---------- */
+const phOk=v=>/^\+?\d{7,15}$/.test(String(v||'').replace(/[\s-]/g,''));
+const phClean=v=>String(v||'').replace(/[\s-]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function contactModal(type,name,fillForm){const lbl=type==='sender'?'مرسل':'مستلم';name=(name||'').trim();const old=C.find(c=>c.type===type&&c.name===name)||{};
+  const ph=old.phone||(fillForm?$(type==='sender'?'#f-sphone':'#f-rphone').value.trim():'');
+  const x=type==='sender'?(old.card||(fillForm?$('#f-card').value.trim():'')):(old.dest||(fillForm?$('#f-dest').value.trim():''));
+  openModal(`<div class="modal-head"><h3>${old.id?'تعديل':'إضافة'} ${lbl}</h3></div>
+   <div class="fields"><label class="f full">اسم ال${lbl} الرباعي<input id="ctm" value="${esc(name)}" autocomplete="off"></label>
+   <label class="f">رقم الجوال <b style="color:#b42318">*</b><input id="ctmPh" type="tel" dir="ltr" inputmode="tel" lang="en" value="${esc(ph)}" placeholder="77xxxxxxx"></label>
+   <label class="f">${type==='sender'?'رقم البطاقة (اختياري)':'جهة التحويل (اختياري)'}<input id="ctmX" value="${esc(x)}" ${type==='sender'?'dir="ltr" lang="en"':''}></label></div>
+   <p class="hint" id="ctmErr" style="color:#b42318;min-height:1.2em;margin:6px 0 0"></p>
+   <div class="row-actions"><button class="btn primary" type="button" id="ctmSave">حفظ${fillForm?' واستخدام':''}</button><button class="btn" type="button" data-close>إلغاء</button></div>`,true);
+  (name?$('#ctmPh'):$('#ctm')).focus();
+  const save=async()=>{const n=$('#ctm').value.trim(),p=phClean($('#ctmPh').value),xv=$('#ctmX').value.trim();
+    if(!n){$('#ctmErr').textContent='اكتب الاسم';$('#ctm').focus();return;}
+    if(!phOk(p)){$('#ctmErr').textContent='رقم الجوال إجباري (7 أرقام على الأقل)';$('#ctmPh').focus();return;}
+    try{await addContact(n,type,type==='sender'?{phone:p,card:xv}:{phone:p,dest:xv});}catch(err){toast('تعذّر الحفظ');return;}
+    if(fillForm){$('#f-'+type).value=n;$(type==='sender'?'#f-sphone':'#f-rphone').value=p;if(xv){const fx=$(type==='sender'?'#f-card':'#f-dest');if(fx)fx.value=xv;}
+      ['f-'+type,type==='sender'?'f-sphone':'f-rphone'].forEach(id=>$('#'+id).dispatchEvent(new Event('input',{bubbles:true})));updatePreview();}
+    closeModal();renderAll();toast('تم حفظ ال'+lbl+': '+n+' · '+p);};
+  $('#ctmSave').onclick=save;['ctm','ctmPh','ctmX'].forEach(id=>$('#'+id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();save();}}));}
+
 document.addEventListener('click',async e=>{
   const k=e.target.closest('[data-keep]');
-  if(k){const type=k.dataset.keep;const lbl=type==='sender'?'مرسل':'مستلم';const v=$('#f-'+type).value.trim();
-    if(v&&!C.some(c=>c.type===type&&c.name===v)){try{await addContact(v,type);toast('تم حفظ '+lbl+': '+v);renderAll();}catch(err){toast('تعذّر حفظ الاسم')}return;}
+  if(k){const type=k.dataset.keep;contactModal(type,$('#f-'+type).value.trim(),true);return;}
+  if(false){const type='',lbl='';
     openModal(`<div class="modal-head"><h3>إضافة ${lbl} جديد</h3></div><label class="f">اسم ال${lbl} الرباعي<input id="ctm"></label>
       <div class="row-actions"><button class="btn primary" id="ctmSave">حفظ واستخدام</button><button class="btn" data-close>إلغاء</button></div>`,true);$('#ctm').focus();
     $('#ctmSave').onclick=async()=>{const n=$('#ctm').value.trim();if(!n)return;try{await addContact(n,type);}catch(err){}$('#f-'+type).value=n;closeModal();renderAll();updatePreview();toast('تم حفظ '+lbl+': '+n);};}
   const d=e.target.closest('[data-delct]');if(d){try{await delContact(d.dataset.delct);toast('تم حذف الاسم')}catch(err){toast('تعذّر الحذف')}}});
 ['#f-sender','#f-recipient'].forEach(id=>$(id).addEventListener('input',()=>{['sender','recipient'].forEach(k=>{const v=$('#f-'+k).value.trim();document.querySelector(`[data-keep="${k}"]`).classList.toggle('on',!!v&&C.some(c=>c.type===k&&c.name===v));});}));
-$('#ctAdd').onclick=async()=>{const v=$('#ctNew').value.trim();if(!v)return;try{const r=await addContact(v,$('#ctType').value);toast(r==='dup'?'الاسم محفوظ مسبقاً':'تمت إضافة الاسم');$('#ctNew').value='';}catch(err){toast('تعذّر الحفظ')}};
+$('#ctAdd').onclick=()=>{const v=$('#ctNew').value.trim();contactModal($('#ctType').value,v,false);$('#ctNew').value='';};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-edct]');if(b){const c=C.find(x=>x.id===b.dataset.edct);if(c)contactModal(c.type,c.name,false);}});
 $('#curCo').addEventListener('change',()=>{LS.set('hz_co',$('#curCo').value);if(editing==null){coOptions($('#f-co'),$('#curCo').value);$('#f-no').value=nextNo();$('#f-dest').value=getCo($('#f-co').value).dest||S.dest;updatePreview();}renderAll();toast('الشركة الحالية: '+getCo(curCo()).name);});
 $('#f-co').addEventListener('change',()=>{tplOptions();if(editing==null){$('#f-no').value=nextNo();}$('#f-dest').value=getCo($('#f-co').value).dest||S.dest;updatePreview();});
 $('#curEmp').addEventListener('change',()=>{LS.set('hz_emp',$('#curEmp').value);if(editing==null){empOptions($('#f-emp'),$('#curEmp').value);updatePreview();}toast('الموظف الحالي: '+$('#curEmp').value);});
