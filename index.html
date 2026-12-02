@@ -23,7 +23,12 @@ html{scroll-padding-block-start:var(--bar-h,84px)}
   --f-ui:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
   --f-kufi:"Noto Kufi Arabic","IBM Plex Sans Arabic",Tahoma,sans-serif;
   --f-disp:"Alexandria","Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;
-  --r:14px; --rc:22px; --shadow:0 1px 0 rgba(22,51,0,.04),0 8px 24px rgba(22,51,0,.05);
+  --r:14px; --rc:22px;
+  /* Beautiful Shadows: layered neutral elevation (sm, md, lg) */
+  --shadow-sm:0px 2px 3px -1px rgba(0,0,0,0.1),0px 1px 0px 0px rgba(25,28,33,0.02),0px 0px 0px 1px rgba(25,28,33,0.08);
+  --shadow-md:0px 0px 0px 1px rgba(0,0,0,0.06),0px 1px 1px -0.5px rgba(0,0,0,0.06),0px 3px 3px -1.5px rgba(0,0,0,0.06),0px 6px 6px -3px rgba(0,0,0,0.06),0px 12px 12px -6px rgba(0,0,0,0.06),0px 24px 24px -12px rgba(0,0,0,0.06);
+  --shadow-lg:0 2.8px 2.2px rgba(0,0,0,0.034),0 6.7px 5.3px rgba(0,0,0,0.048),0 12.5px 10px rgba(0,0,0,0.06),0 22.3px 17.9px rgba(0,0,0,0.072),0 41.8px 33.4px rgba(0,0,0,0.086),0 100px 80px rgba(0,0,0,0.12);
+  --shadow:var(--shadow-md);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0d1408; --surface:#141d0e; --surface-2:#1a2613; --line:#2a3a20;
@@ -71,7 +76,7 @@ nav.tabs button[aria-current="page"] .ico{opacity:1;color:var(--accent)}
 .cochip .cc-logo{width:34px;height:28px;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--line)}
 .cochip .cc-logo img{max-width:100%;max-height:100%}
 .cochip:hover{border-color:var(--cc)}
-.cochip[aria-pressed="true"]{border-color:var(--cc);box-shadow:inset 0 -3px 0 var(--cc);background:var(--surface-2)}
+.cochip[aria-pressed="true"]{border-color:var(--cc);box-shadow:inset 0 -3px 0 var(--cc),var(--shadow-sm);background:var(--surface-2)}
 .main{padding-block:0 48px}
 .ptitle{display:flex;flex-direction:column;padding-block:20px 16px}
 .ptitle .eyebrow{font:600 .72rem var(--f-disp);letter-spacing:1px;color:var(--accent)}
@@ -195,7 +200,7 @@ input[type=file]{display:none}
 #tf [aria-invalid="true"]{border-color:var(--red)!important}
 .toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--brand-ink);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .modal{position:fixed;inset:0;background:rgba(10,15,30,.6);z-index:40;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
-.modal .box{background:var(--surface);border-radius:14px;padding:16px;width:min(1080px,100%)}
+.modal .box{background:var(--surface);border-radius:14px;padding:16px;width:min(1080px,100%);box-shadow:var(--shadow-lg)}
 .modal .box.small{width:min(420px,100%)}
 .modal-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .modal-head h3{margin:0;font-family:var(--f-kufi);font-size:1rem;flex:1}
@@ -509,7 +514,7 @@ span.cc{display:inline!important}
 .combo input{padding-inline-end:38px}
 .combo-btn{position:absolute;left:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .combo-btn:hover{background:var(--surface);color:var(--navy)}
-.combo-list{position:absolute;top:calc(100% + 4px);right:0;left:0;z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(10,20,40,.18);max-height:260px;overflow:auto;padding:4px}
+.combo-list{position:absolute;top:calc(100% + 4px);right:0;left:0;z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-md);max-height:260px;overflow:auto;padding:4px}
 .combo-list .opt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:7px;cursor:pointer;font-weight:500;color:var(--fg)}
 .combo-list .opt small{color:var(--muted);font-size:.72rem;font-weight:600;white-space:nowrap}
 .combo-list .opt[aria-selected="true"],.combo-list .opt:hover{background:var(--surface-2)}
@@ -830,7 +835,7 @@ html.f-majalla body{font-size:1.12em}html.f-majalla .hd,html.f-majalla h1,html.f
 
 /* ===== بيانات الحوالة — تصميم زمردي مؤسسي (v3.8.0) ===== */
 #tf{--em:#0f6b4a;--em-2:#13895f;--em-ink:#0b4d36;--em-soft:#e8f5ee;--em-line:#d6ebdf;--em-bg:#f3faf6;--lbl:#3f4d46;--hint:#5f6e66;--fh:50px;
-  padding:0;overflow:hidden;border-radius:24px;border:1px solid var(--em-line);background:var(--em-bg);box-shadow:0 10px 30px rgba(15,107,74,.08)}
+  padding:0;overflow:hidden;border-radius:24px;border:1px solid var(--em-line);background:var(--em-bg);box-shadow:var(--shadow-md)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #tf{--em:#1d8a62;--em-2:#25a374;--em-ink:#bfe9d3;--em-soft:#173326;--em-line:#24402f;--em-bg:#0f1a13;--lbl:#c9d8cf;--hint:#88a094}}
 :root[data-theme="dark"] #tf{--em:#1d8a62;--em-2:#25a374;--em-ink:#bfe9d3;--em-soft:#173326;--em-line:#24402f;--em-bg:#0f1a13;--lbl:#c9d8cf;--hint:#88a094}
 #tf>h2.hd{margin:0;padding:18px 22px;color:#fff;font:700 1.25rem var(--f-disp);border-radius:24px 24px 0 0;
@@ -1075,7 +1080,7 @@ html.f-majalla body{font-size:1.12em}html.f-majalla .hd,html.f-majalla h1,html.f
 <div class="app">
   <header class="appbar">
     <div class="appbar-in">
-      <div class="logo"><svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="var(--brand)"/><circle cx="17" cy="22" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="27" cy="22" r="8.5" fill="none" stroke="#9fe870" stroke-width="2.4"/><path d="M21.5 15.2a8.5 8.5 0 0 1 0 13.6" fill="none" stroke="#fff" stroke-width="2.4"/></svg><div><h1><span id="hdrName">نظام حوالات</span><span class="ver" id="hdrVer">v3.14.1</span></h1><small id="hdrAgent"></small></div><img id="hdrLogo" alt="" hidden></div>
+      <div class="logo"><svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="var(--brand)"/><circle cx="17" cy="22" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="27" cy="22" r="8.5" fill="none" stroke="#9fe870" stroke-width="2.4"/><path d="M21.5 15.2a8.5 8.5 0 0 1 0 13.6" fill="none" stroke="#fff" stroke-width="2.4"/></svg><div><h1><span id="hdrName">نظام حوالات</span><span class="ver" id="hdrVer">v3.14.2</span></h1><small id="hdrAgent"></small></div><img id="hdrLogo" alt="" hidden></div>
       <nav class="tabs" aria-label="أقسام النظام">
         <button type="button" data-tab="home" aria-current="page" id="tab-home"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg><span>الرئيسية</span></button>
         <button type="button" data-tab="new" id="tab-new"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg><span>حوالة جديدة</span></button>
@@ -1301,7 +1306,7 @@ html.f-majalla body{font-size:1.12em}html.f-majalla .hd,html.f-majalla h1,html.f
 
 <style>
 #fbGate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));overflow:auto}
-#fbGate .gbox{width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 24px;box-shadow:0 20px 60px rgba(10,20,40,.15);display:flex;flex-direction:column;gap:14px}
+#fbGate .gbox{width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 24px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;gap:14px}
 #fbGate{background:var(--rail)!important}
 #fbGate .gmark{width:64px;height:64px;color:var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto}
 #fbGate .gmark svg{width:64px;height:64px}
@@ -4477,8 +4482,8 @@ function renderFonts(){const sel=fontOf(draftSet.font).id;FONTS.forEach(loadFont
 
 
 /* ---------- version & live updates ---------- */
-const APP_VERSION='3.14.1',APP_DATE='2026-12-02';
-const APP_NOTES=['تحسينات في الوضوح وسهولة الاستخدام: رسائل الخطأ تظهر بجانب الحقل وتبقى حتى تُغلق، وإطار تحديد أوضح، ونصوص إرشاد أوضح، والنوافذ تُغلق بزر Esc، ولا تكبير مزعج للصفحة في الآيفون','8 نماذج جديدة من تصاميمك بألوان مختلفة: البطاقة الخضراء، الكعب الكحلي، الجدولي الفيروزي، العنابي الذهبي، الأبيض والأسود، الأزرق العصري، الشهادة الخضراء، البرونزي','المبلغ كتابةً بالعربي والإنجليزي في كل السندات','رمز الريال اليمني صار Y.E','شريط الشركات أعلى النظام بالشعارات فقط','زر «اجعله الأساسي» بجانب شكل السند: يحفظ الشكل المفضّل لكل شركة','بيانات السند تحت الشعار صارت بيانات الشركة المحوِّلة: الاسم والعنوان وأرقام الهواتف (حقل جديد في بيانات الشركة)','الحالة إلزامية عند إصدار الحوالة','ألوان الحالة: غير مدفوعة عنابي، جاهزة للاستلام وتم الاستلام أخضر، مسلّمة للمستفيد أخضر داكن — في مربع بحواف ناعمة وخط أبيض','زر «حفظ التعديلات» العائم يظهر في الإعدادات فور أي تعديل','المرسل والمستلم يُحفظان مع رقم الجوال (إجباري) والبطاقة/جهة التحويل، وتُعبّأ تلقائياً عند اختيار الاسم','الختم في جميع السندات صار شعار الشركة المختارة','عادت النماذج السابقة (العصري، المربّع، الفاخر، الشعار المائل، الشيك، الأصلي)','6 نماذج جديدة بسيطة وهادئة: البسيط، الخطّي، الترويسة الملوّنة، الرسالة، العمودين، المختصر','نموذج الحوالة: اسم كل حقل على إطاره، مربعات أصغر، وأرقام إنجليزية','نموذج التذكرة: شعار الشركة في الكعب بدل الختم، وحُذف سطر الهاتف السفلي','تصميم جديد لنموذج بيانات الحوالة: رأس زمردي، بطاقات منفصلة لكل قسم، حقول أكبر بحواف ناعمة، وزر «إضافة مرسل» أنيق','خط النظام الافتراضي صار Sakkal Majalla (خط ويندوز)، ويمكن تغييره من الإعدادات ← خط النظام','حذف نماذج السندات التي لا تحتاجها من الإعدادات، مع إمكانية استعادتها','رمز QR مخفي افتراضياً، ويمكن إظهاره من الإعدادات','رمز تحقق QR على كل سند مع رمز مطبوع، وشاشة «التحقق من سند» لكشف السند المعدّل أو المزوّر','بحث سريع وأوامر بـ Ctrl+K: رقم الحوالة، المرسل، المستلم، الجوال','«الرقابة الذاتية» في الرئيسية: حوالات لم تُسلَّم منذ 3 أيام، تكرار محتمل، أسماء متشابهة، حوالات بلا جوال','«أرسل سابقاً إلى»: عند كتابة اسم المرسل تظهر مستلموه السابقون لتعبئتهم بضغطة','لكل شركة شكل سند افتراضي خاص بها يتغيّر مع الشعار عند تغيير الشركة','تواقيع بخط يد متصل بدل الاسم المكتوب','أختام جديدة للوكيل مستوحاة من شعار كل شركة (حزمي، الكريمي، القطيبي، المريسي، النجم، يمن اكسبرس) بخلفية شفافة وأثر حبر','تواقيع جاهزة شفافة للموظفين في النسخة المباشرة','«إنشاء توقيع» لكل موظف: كتابة الاسم بخطوط يدوية عربية وإنجليزية، أو الرسم باليد، مع اختيار لون الحبر','نسخ احتياطي تلقائي: تختار المجلد مرة واحدة، ويُرسل النظام نسخة إليه في كل مرة تفتحه مع رسالة بتاريخ التحديث','استرجاع البيانات من ملف نسخة احتياطية مع معاينة قبل الاسترجاع','قفل سريع برمز اختياري بعد فترة عدم استخدام','«سجل العمليات»: من أنشأ وعدّل وغيّر الحالة وحذف، مع سبب الحذف واستعادة المحذوف','«الإقفال اليومي» لكل شركة وعملة مع تصدير PDF و Excel','مشاركة السند عبر واتساب برسالة جاهزة للمستلم','«النسخ السابقة»: نسخة يومية تلقائية وقبل كل حذف أو استيراد، واسترجاع بضغطة مع معاينة','عند أول دخول يسألك النظام أين تحفظ بياناتك، ثم يحفظ تلقائياً','ملف حفظ خفيف (بيانات-الحوالات.json) للنسخة المباشرة على الموقع','هوية «الحيوي»: أخضر غابي مع ليموني وزوايا دائرية','اختيار خط النظام من 8 خطوط عربية','3 أشكال سندات جديدة: التذكرة، العصري، تتبّع الحالة','نشر مباشر عبر GitHub و Vercel مع تنبيه عند صدور تحديث','رقم الإصدار يظهر في الشريط العلوي وفي «عن النظام»'];
+const APP_VERSION='3.14.2',APP_DATE='2026-12-02';
+const APP_NOTES=['ظلال أنعم وأعمق للبطاقات ونموذج الحوالة والنوافذ المنبثقة وشاشة الدخول','تحسينات في الوضوح وسهولة الاستخدام: رسائل الخطأ تظهر بجانب الحقل وتبقى حتى تُغلق، وإطار تحديد أوضح، ونصوص إرشاد أوضح، والنوافذ تُغلق بزر Esc، ولا تكبير مزعج للصفحة في الآيفون','8 نماذج جديدة من تصاميمك بألوان مختلفة: البطاقة الخضراء، الكعب الكحلي، الجدولي الفيروزي، العنابي الذهبي، الأبيض والأسود، الأزرق العصري، الشهادة الخضراء، البرونزي','المبلغ كتابةً بالعربي والإنجليزي في كل السندات','رمز الريال اليمني صار Y.E','شريط الشركات أعلى النظام بالشعارات فقط','زر «اجعله الأساسي» بجانب شكل السند: يحفظ الشكل المفضّل لكل شركة','بيانات السند تحت الشعار صارت بيانات الشركة المحوِّلة: الاسم والعنوان وأرقام الهواتف (حقل جديد في بيانات الشركة)','الحالة إلزامية عند إصدار الحوالة','ألوان الحالة: غير مدفوعة عنابي، جاهزة للاستلام وتم الاستلام أخضر، مسلّمة للمستفيد أخضر داكن — في مربع بحواف ناعمة وخط أبيض','زر «حفظ التعديلات» العائم يظهر في الإعدادات فور أي تعديل','المرسل والمستلم يُحفظان مع رقم الجوال (إجباري) والبطاقة/جهة التحويل، وتُعبّأ تلقائياً عند اختيار الاسم','الختم في جميع السندات صار شعار الشركة المختارة','عادت النماذج السابقة (العصري، المربّع، الفاخر، الشعار المائل، الشيك، الأصلي)','6 نماذج جديدة بسيطة وهادئة: البسيط، الخطّي، الترويسة الملوّنة، الرسالة، العمودين، المختصر','نموذج الحوالة: اسم كل حقل على إطاره، مربعات أصغر، وأرقام إنجليزية','نموذج التذكرة: شعار الشركة في الكعب بدل الختم، وحُذف سطر الهاتف السفلي','تصميم جديد لنموذج بيانات الحوالة: رأس زمردي، بطاقات منفصلة لكل قسم، حقول أكبر بحواف ناعمة، وزر «إضافة مرسل» أنيق','خط النظام الافتراضي صار Sakkal Majalla (خط ويندوز)، ويمكن تغييره من الإعدادات ← خط النظام','حذف نماذج السندات التي لا تحتاجها من الإعدادات، مع إمكانية استعادتها','رمز QR مخفي افتراضياً، ويمكن إظهاره من الإعدادات','رمز تحقق QR على كل سند مع رمز مطبوع، وشاشة «التحقق من سند» لكشف السند المعدّل أو المزوّر','بحث سريع وأوامر بـ Ctrl+K: رقم الحوالة، المرسل، المستلم، الجوال','«الرقابة الذاتية» في الرئيسية: حوالات لم تُسلَّم منذ 3 أيام، تكرار محتمل، أسماء متشابهة، حوالات بلا جوال','«أرسل سابقاً إلى»: عند كتابة اسم المرسل تظهر مستلموه السابقون لتعبئتهم بضغطة','لكل شركة شكل سند افتراضي خاص بها يتغيّر مع الشعار عند تغيير الشركة','تواقيع بخط يد متصل بدل الاسم المكتوب','أختام جديدة للوكيل مستوحاة من شعار كل شركة (حزمي، الكريمي، القطيبي، المريسي، النجم، يمن اكسبرس) بخلفية شفافة وأثر حبر','تواقيع جاهزة شفافة للموظفين في النسخة المباشرة','«إنشاء توقيع» لكل موظف: كتابة الاسم بخطوط يدوية عربية وإنجليزية، أو الرسم باليد، مع اختيار لون الحبر','نسخ احتياطي تلقائي: تختار المجلد مرة واحدة، ويُرسل النظام نسخة إليه في كل مرة تفتحه مع رسالة بتاريخ التحديث','استرجاع البيانات من ملف نسخة احتياطية مع معاينة قبل الاسترجاع','قفل سريع برمز اختياري بعد فترة عدم استخدام','«سجل العمليات»: من أنشأ وعدّل وغيّر الحالة وحذف، مع سبب الحذف واستعادة المحذوف','«الإقفال اليومي» لكل شركة وعملة مع تصدير PDF و Excel','مشاركة السند عبر واتساب برسالة جاهزة للمستلم','«النسخ السابقة»: نسخة يومية تلقائية وقبل كل حذف أو استيراد، واسترجاع بضغطة مع معاينة','عند أول دخول يسألك النظام أين تحفظ بياناتك، ثم يحفظ تلقائياً','ملف حفظ خفيف (بيانات-الحوالات.json) للنسخة المباشرة على الموقع','هوية «الحيوي»: أخضر غابي مع ليموني وزوايا دائرية','اختيار خط النظام من 8 خطوط عربية','3 أشكال سندات جديدة: التذكرة، العصري، تتبّع الحالة','نشر مباشر عبر GitHub و Vercel مع تنبيه عند صدور تحديث','رقم الإصدار يظهر في الشريط العلوي وفي «عن النظام»'];
 const HOSTED=/^https?:$/.test(location.protocol);
 try{const hv=document.getElementById('hdrVer');if(hv)hv.textContent='v'+APP_VERSION;}catch(e){}
 function renderAbout(){if(!$('#aboutVer'))return;$('#aboutVer').textContent='v'+APP_VERSION;$('#aboutDate').textContent=APP_DATE;
